@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>China Spring Journey 2027</title>
+<meta name="theme-color" content="#0e4d45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="China 2027">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -155,7 +163,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1000px}
 .view{display:none}
 .view.on{display:block}
-.appbar{position:sticky;top:0;z-index:10;background:var(--jade);color:#fff;padding:10px max(4vw,14px)}
+.appbar{position:sticky;top:0;z-index:10;background:var(--jade);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 10px}
 .ab-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .ab-in b{display:block;font-size:15px;line-height:1.2}
 .ab-in span#abSub{font-size:12px;color:#bcdcd4}
