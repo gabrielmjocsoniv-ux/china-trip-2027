@@ -201,6 +201,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
 .wx .big{font:700 24px/1.2 "Noto Serif Display",serif;margin:4px 0}
 .pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.days:has(.gl){grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gl h4{font-size:15.5px}
+.gl .mv{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.gl .mv .ic{width:15px;height:15px}
+.tl{list-style:none;margin:4px 0 2px;padding:0;display:grid;gap:4px;font-size:13px}
+.tl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;line-height:1.4}
+.tl .tt{font-weight:800;color:var(--jade2);white-space:nowrap}
+.gl .ln{font-size:12.5px;color:var(--mute)}
+.gl .more{font-size:12.5px;font-weight:700;color:var(--jade2)}
 /* visa steps */
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;font-size:14px}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
@@ -269,7 +278,7 @@ footer a{color:#bff3e6}
 
 
 <section class="band view" id="glance" data-tab="trip"><div class="wrap">
- <div class="sec-head"><div class="sec-title"><span class="seal">览</span><h2>Trip at a glance</h2></div><p class="lead" style="margin:0">Tap a day to jump to its full schedule.</p></div>
+ <div class="sec-head"><div class="sec-title"><span class="seal">览</span><h2>Trip at a glance</h2></div><p class="lead" style="margin:0">Key stops for each day. Tap a card for the full schedule and bookings.</p></div>
  <div class="days" id="dayCards"></div>
 </div></section>
 
@@ -488,6 +497,7 @@ footer a{color:#bff3e6}
 const C={wz:"var(--wz)",hz:"var(--hz)",wx:"var(--wx)",sz:"var(--sz)",sh:"var(--sh)",air:"var(--seal)"};
 const L=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
 
+const G={"1": ["PVG to Wuzhen", "Didi, about 1h30", [["06:35", "Land at PVG on HO1566"], ["09:30", "Drop bags at Tong'an Inn, inside Xizha"], ["10:00", "Zhaoming Academy and the old post office"], ["14:00", "Check in and nap"], ["16:30", "Blue-print dye workshop, Bailian Pagoda"], ["18:45", "Night rowboat through the lit canals"]], "Dingsheng cake, Sanzhenzhai braised duck"], "2": ["Wuzhen to Hangzhou", "Didi, then G-train 17 to 28 min", [["06:30", "Sunrise walk in empty Xizha (Wuzhen)"], ["09:00", "Dongzha East Zone, Mao Dun's home"], ["11:45", "Train to Hangzhou East"], ["14:45", "Su Causeway, boat to Three Pools"], ["17:00", "Leifeng Pagoda at sunset"], ["20:00", "Night walk to Broken Bridge"]], "West Lake fish, Dongpo pork, Longjing shrimp"], "3": ["Hangzhou", "Didi, short hops", [["08:00", "Lingyin Temple and Feilai Feng carvings"], ["11:00", "Meijiawu tea picking and tasting"], ["12:30", "Farmhouse lunch in the tea village"], ["14:00", "Tea-field walk to Longjing Village"], ["18:00", "Hefang Street and Qinghefang at night"]], "Longjing shrimp; Lanxi Gourmet (Bib Gourmand)"], "4": ["Hangzhou to Wangxian Valley", "G-train 1.5 to 2h, then shuttle bus 1.5h", [["09:15", "Train to Shangrao"], ["11:30", "Shuttle bus to the valley"], ["14:30", "Cliff village, waterfalls, glass walkway"], ["18:00", "Yanpu Old Street night market"], ["18:45", "The whole valley lights up"], ["20:00", "Bonfire party in the square"]], "Street snacks on Yanpu Old Street"], "5": ["Wangxian Valley to Suzhou", "Didi 1h, then G-train from 2h36", [["06:30", "Misty walk in the empty valley"], ["10:45", "Direct train to Suzhou"], ["15:30", "Panmen gate, Ruiguang Pagoda"], ["17:30", "Dinner on Guanqian Street"], ["19:30", "Pingjiang Road canal street at night"]], "Squirrel-shaped mandarin fish at Songhelou"], "6": ["Wuxi day trip from Suzhou", "Didi between sights, train back", [["08:45", "Lingshan Grand Buddha, Brahma Palace"], ["11:30", "Nianhua Bay streets and lunch"], ["14:15", "Yuantouzhu cherry blossoms on Taihu Lake"], ["18:00", "Night cherry blossoms, if the festival runs"], ["19:45", "Train back to Suzhou"]], "Wuxi spare ribs, sweet Wuxi xiaolongbao"], "7": ["Suzhou to Shanghai", "G-train 23 to 40 min, Metro Line 10", [["07:30", "Humble Administrator's Garden at opening"], ["09:30", "Suzhou Museum (I.M. Pei)"], ["11:30", "Suzhou noodles at Tong De Xing"], ["13:45", "Train to Shanghai, check in"], ["16:30", "The Bund walk, blue hour at 18:15"], ["21:00", "Huangpu River night cruise"]], "Lao Zheng Xing or Yi Long Court (both 1 star)"], "8": ["Shanghai", "Metro and Didi", [["08:15", "Xiaolongbao at Nanxiang Steamed Bun"], ["09:00", "Yu Garden and City God Temple"], ["11:30", "Xintiandi lunch"], ["13:30", "Wukang Road, Wukang Mansion, Anfu Road"], ["17:00", "Shanghai Tower deck at sunset"], ["19:30", "Dinner in Pudong or on the Bund"]], "Xiaolongbao, hong shao rou, crab roe noodles"], "9": ["Shanghai to Manila", "Metro Line 2 and Maglev to PVG", [["08:30", "Shengjian bao at Da Hu Chun"], ["10:00", "Nanjing Road East, Jing'an Temple"], ["12:00", "Check out, bags with concierge"], ["16:00", "Foot massage, collect bags"], ["18:00", "Maglev to PVG"], ["22:30", "HO1565 departs, lands MNL 02:05"]], "Last xiaolongbao run"]};
 const days=[
 {n:1,book:[["Didi from PVG (in Alipay or Didi app)", "https://www.rome2rio.com/s/Wuzhen/Pudong"], ["Or Klook private PVG transfer", "https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/"], ["Wuzhen Tong'an Inn", "https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn"], ["Wuzhen tickets (2-day combo at check-in)", "https://www.trip.com/guide/attraction/wuzhen.html"], ["Optional: Wuzhen Hanfu photoshoot", "https://ae.trip.com/things-to-do/detail/102388355"]],d:"Sun Mar 21",c:"wz",city:"Wuzhen",title:"Land, straight to the water town",hi:["Didi PVG to Wuzhen, 1h30","Bags at 09:30, check-in 14:00","Xizha canals and night rowboat"],sleep:"Wuzhen Tong'an Inn",
  rows:[["06:35","Land at PVG (HO1566)","Immigration, bags, customs; allow about 60 min"],
@@ -784,7 +794,7 @@ const more=[
 ];
 
 const $=id=>document.getElementById(id);
-$("dayCards").innerHTML=days.map(x=>`<a class="day" href="#days" data-day="${x.n}"><div class="top" style="background:${C[x.c]}"><b>Day ${x.n}</b><span>${x.d}</span></div><div class="body"><h4>${x.city}</h4><ul>${x.hi.map(h=>`<li>${h}</li>`).join("")}</ul><div class="sleep">Sleep: ${x.sleep}</div></div></a>`).join("");
+$("dayCards").innerHTML=days.map(x=>{const g=G[x.n];return `<a class="day gl" href="#days" data-day="${x.n}"><div class="top" style="background:${C[x.c]}"><b>Day ${x.n}</b><span>${x.d}</span></div><div class="body"><h4>${g[0]}</h4><div class="mv"><svg class="ic"><use href="#i-street"/></svg>${g[1]}</div><ol class="tl">${g[2].map(r=>`<li><span class="tt">${r[0]}</span><span>${r[1]}</span></li>`).join("")}</ol><div class="ln"><b>Eat:</b> ${g[3]}</div><div class="sleep">Sleep: ${x.sleep}</div><span class="more">Open full day &rsaquo;</span></div></a>`}).join("");
 
 $("tickets").innerHTML=tickets.map(t=>`<article class="ticket"><div class="main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Juneyao Air ${t.fl}</b><span class="nw" style="color:var(--mute);font-size:14px">${t.d}</span></div>
 <div class="legs"><div><div class="code">${t.a[0]}</div><div class="time nw">${t.a[1]}</div></div><div class="plane"></div><div style="text-align:right"><div class="code">${t.b[0]}</div><div class="time nw">${t.b[1]}</div></div></div>
