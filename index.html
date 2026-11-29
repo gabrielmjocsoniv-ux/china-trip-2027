@@ -450,6 +450,7 @@ footer a{color:#bff3e6}
  <div class="sec-head"><div class="sec-title"><span class="seal">记</span><h2>Notes</h2></div></div>
  <div class="two">
   <div class="card"><h4>Shanghai: why 2 nights, not 3</h4><p>The flight leaves at 22:30, so Mon Mar 29 is a full extra Shanghai day. Two nights give about 2.5 days (Sat afternoon, all of Sunday, Monday until 18:00), enough for the Bund, Yu Garden, the French Concession, Lujiazui and a river cruise without rushing. A 3rd night would cost a Hangzhou or Suzhou night, where the late-March seasonal sights are.</p></div>
+  <div class="card"><h4>Check-in times</h4><p>Hotels check in from 14:00. The plan drops bags first and checks in later each day. If you want a bed the moment you reach Wuzhen at 09:30, the only guaranteed way is booking Tong'an Inn from the night of Mar 20 (one extra night). Otherwise, request early check-in in the booking notes.</p></div>
   <div class="card"><h4>Why commute, not a private car</h4><p>High-speed rail beats driving on most legs, and Didi covers the gaps for far less than a chartered car. The legs with no train (PVG to Wuzhen, Shangrao to Wangxian Valley, the Wuxi sights) use Didi or the scenic-area shuttle.</p></div>
   <div class="card"><h4>Season bonus</h4><p>Wuxi's Yuantouzhu cherry blossoms usually <a href="https://mychina.guide/questions/when-where-best-place-experience-cherry-blossoms-wuxi">peak mid to late March</a>, and Hangzhou's pre-Qingming Longjing tea picking runs <a href="https://www.trip.com/guide/attraction/longjing-tea.html">late March to Qingming (Apr 4 to 5)</a>. Expect about 10 to 18&deg;C (approximate) with some rain. The Yuantouzhu night festival and the Wangxian bus times are from 2026; recheck in early March.</p></div>
   <div class="card"><h4>Prep checklist</h4><ul class="check">
@@ -480,14 +481,17 @@ const C={wz:"var(--wz)",hz:"var(--hz)",wx:"var(--wx)",sz:"var(--sz)",sh:"var(--s
 const L=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
 
 const days=[
-{n:1,book:[["Didi from PVG (in Alipay or Didi app)", "https://www.rome2rio.com/s/Wuzhen/Pudong"], ["Or Klook private PVG transfer", "https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/"], ["Wuzhen Tong'an Inn", "https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn"], ["Wuzhen tickets (2-day combo at check-in)", "https://www.trip.com/guide/attraction/wuzhen.html"], ["Optional: Wuzhen Hanfu photoshoot", "https://ae.trip.com/things-to-do/detail/102388355"]],d:"Sun Mar 21",c:"wz",city:"Wuzhen",title:"Land, straight to the water town",hi:["Didi PVG to Wuzhen, 1h30","Xizha canals and night rowboat"],sleep:"Wuzhen Tong'an Inn",
+{n:1,book:[["Didi from PVG (in Alipay or Didi app)", "https://www.rome2rio.com/s/Wuzhen/Pudong"], ["Or Klook private PVG transfer", "https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/"], ["Wuzhen Tong'an Inn", "https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn"], ["Wuzhen tickets (2-day combo at check-in)", "https://www.trip.com/guide/attraction/wuzhen.html"], ["Optional: Wuzhen Hanfu photoshoot", "https://ae.trip.com/things-to-do/detail/102388355"]],d:"Sun Mar 21",c:"wz",city:"Wuzhen",title:"Land, straight to the water town",hi:["Didi PVG to Wuzhen, 1h30","Bags at 09:30, check-in 14:00","Xizha canals and night rowboat"],sleep:"Wuzhen Tong'an Inn",
  rows:[["06:35","Land at PVG (HO1566)","Immigration, bags, customs; allow about 60 min"],
  ["07:35","eSIM on, test Alipay, some CNY from an ATM","Arrivals hall"],
  ["07:50","Didi to Wuzhen West Zone Visitor Center","Airport pickup zone, about 1h30, "+L("route info","https://www.rome2rio.com/s/Wuzhen/Pudong")],
- ["09:30","Check in at the West Zone gate; hotel moves your bags","Buy the "+L("2-day combo for Xizha guests","https://chinafortravelers.com/guides/wuzhen-ancient-town/")+" at check-in"],
- ["10:00","Breakfast, then sleep until about 14:00","Red-eye recovery"],
- ["14:30","Xizha: Zhaoming Academy, old post office, blue-print dye workshop, Bailian Pagoda","On foot, "+L("Wuzhen guide","https://www.trip.com/guide/attraction/wuzhen.html")],
- ["17:30","Early dinner by the canal","Dingsheng cake from the Lin family shop"],
+ ["09:30","Drop bags at Tong'an Inn; buy the 2-day combo","Check-in is from 14:00; ask for early check-in when booking. Buy the "+L("2-day combo for Xizha guests","https://chinafortravelers.com/guides/wuzhen-ancient-town/")],
+ ["10:00","Breakfast, then a slow morning walk","Zhaoming Academy and the old post office are quiet before the day-trippers arrive"],
+ ["12:00","Lunch by the canal","Dingsheng cake from the Lin family shop"],
+ ["13:00","Teahouse break by the water","Rest your legs; if the room is ready early, go nap"],
+ ["14:00","Check in, shower, nap until about 16:30","Red-eye recovery"],
+ ["16:30","Blue-print dye workshop and Bailian Pagoda","On foot, "+L("Wuzhen guide","https://www.trip.com/guide/attraction/wuzhen.html")],
+ ["17:45","Early dinner by the canal",""],
  ["18:45","Night rowboat on the canals",L("About CNY 180 per boat at night, max 6","https://nz.trip.com/moments/poi-wuzhen-dongzha-scenic-zone-100658")],
  ["19:30","Night walk once the lights are on","Zone open to 22:00"]],
  eat:"Dingsheng cake, shredded radish cake, Sanzhenzhai braised duck"},
@@ -497,7 +501,7 @@ const days=[
  ["09:00","Dongzha: Mao Dun's Former Residence, shadow puppets, workshops",L("Free shuttle, about 1.5 km","https://www.trip.com/guide/attraction/wuzhen.html")+"; covered by your combo"],
  ["11:00","Didi to Tongxiang Station","About 25 min"],
  ["11:45","G-train Tongxiang to Hangzhou East",L("17 to 28 min","https://travelchinaguide.com/cityguides/zhejiang/hangzhou/transport-nearby-cities.htm")+", book on Trip.com"],
- ["12:30","Didi to Four Seasons, check in","About 30 min"],
+ ["12:30","Didi to Four Seasons, drop bags","About 30 min; check-in from 14:00, room is ready when you return"],
  ["13:15","Lunch: Hangzhou classics","Jin Sha in the hotel, or Lou Wai Lou"],
  ["14:45","West Lake: Su Causeway, boat to Three Pools Mirroring the Moon","Free hotel bikes or on foot"],
  ["17:00","Leifeng Pagoda at sunset","Didi or walk from the causeway's south end"],
@@ -519,9 +523,9 @@ const days=[
  ["09:15","G-train Hangzhou East to Shangrao",L("1.5 to 2h, 2nd class CNY 120 to 180","https://www.trip.com/guide/attraction/wangxian-valley.html")],
  ["11:00","Walk to Shangrao East Bus Station",L("Next door, under 5 min","https://globaltripdiaries.com/?p=7012")+"; book in Didi, Station Bus"],
  ["11:30","Scenic-area bus to the Visitor Centre",L("About 1.5h, CNY 30","https://answers.travelchinaguide.com/question/906126.htm")+"; 2024 times 08:00, 09:00, 09:30, 11:30, 13:30, 14:30, 15:30"],
- ["13:00","Drop bags at Xiansu, lunch",""],
+ ["13:00","Drop bags at Xiansu, lunch","Check-in from 14:00"],
  ["14:30","Cliff village, waterfalls, Hu Family Ancestral Hall, plank walkway viewpoint",L("Ticket CNY 140, day and night","https://hellochinatrip.com/?p=50058")],
- ["17:00","Rest at the hotel",""],
+ ["17:00","Check in properly and rest",""],
  ["18:00","Dinner on Yanpu Old Street",L("Night market after dark","https://intotravelchina.com/fr/attractions/shangrao_attraction/wangxian_valley.html")],
  ["18:45","Night illumination of the whole valley","The main event, stay 2 to 3 hours"],
  ["20:00","Bonfire party in the square",L("Nightly at 20:00","https://nz.trip.com/moments/poi-vagoo-scenic-area-104144785")+"; "+L("open to 23:00","https://globaltripdiaries.com/?p=6991")]],
@@ -531,7 +535,7 @@ const days=[
  ["08:00","Breakfast, check out 08:45",""],
  ["09:00","Didi or shuttle to Shangrao Station","About 1h"],
  ["10:45","Direct G-train Shangrao to Suzhou",L("Fastest 2h36, about CNY 277","https://mychina.guide/blog/wangxian-valley-to-suzhou-train-guide")+"; last direct train is mid-afternoon"],
- ["14:00","Suzhou Station, Didi to Pan Pacific","About 15 min"],
+ ["14:00","Suzhou Station, Didi to Pan Pacific, check in","About 15 min; arrives right at the 14:00 check-in"],
  ["15:30","Panmen: Ruiguang Pagoda, water gate, Wumen Bridge","Free with your room card"],
  ["17:30","Dinner on Guanqian Street","Songhelou or Deyuelou"],
  ["19:30","Pingjiang Road canal street at night","Didi or walk"]],
@@ -553,7 +557,7 @@ const days=[
  ["11:30","Lunch: Suzhou noodles",L("Tong De Xing, Bib Gourmand","https://guide.michelin.com/en/jiang-su/suzhou_1031079/restaurant/tong-de-xing-jiayu-fang")],
  ["12:45","Check out, Didi to Suzhou Station","About 15 min"],
  ["13:45","G-train to Shanghai Hongqiao",L("23 to 40 min","https://chinafortravelers.com/tools/rail-map/shanghai-to-suzhou/")],
- ["14:30","Metro Line 10 to East Nanjing Road, walk to hotel","Or Didi, about 40 min"],
+ ["14:30","Metro Line 10 to East Nanjing Road, walk to The Peninsula, check in","Or Didi, about 40 min; you arrive after the 14:00 check-in"],
  ["16:30","Walk the Bund, north to south",""],
  ["18:15","Blue hour over Lujiazui","Bund promenade"],
  ["19:30","Dinner","Yi Long Court (1 star, in hotel) or Lao Zheng Xing (1 star)"],
