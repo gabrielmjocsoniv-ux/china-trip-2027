@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Spring Journey 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, an agency-made trip folio: calm, rich, exact
+   IDEA a printed travel folio with a rail-line route map; each city gets its own colour, like a metro line
+   PICTURE the route drawn as one bold line of stops across the hero, with a small drawn landmark at each stop
+   COLOUR white paper, deep jade lead, vermilion seal accent, five city colours (indigo, tea green, lantern red, blossom pink, river teal)
+   TYPE Noto Serif Display for titles, Plus Jakarta Sans for text
+   LAYOUT hero band full width with route; then day cards grid; then ruled tables and hanging-time schedules; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1614);
+--paper:light-dark(#f4f8f6,#13211e);
+--ink:light-dark(#14201d,#e8f0ed);
+--mute:light-dark(#4d5e59,#a9bbb5);
+--line:light-dark(#d6e2dd,#28403a);
+--jade:light-dark(#0e4d45,#0b3d37);
+--jade2:light-dark(#1d6f63,#5fc1b0);
+--seal:light-dark(#c8372d,#ff6b5e);
+--wz:light-dark(#2b4a8b,#8fb0f0);
+--hz:light-dark(#3f7d4e,#86cf98);
+--wx:light-dark(#c8372d,#ff8a7e);
+--sz:light-dark(#b8466e,#f29ab9);
+--sh:light-dark(#0f6f78,#6fd0d9);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--jade2);text-underline-offset:3px;font-weight:600}
+h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:clamp(18px,2vw,21px)}
+p{margin:.4em 0 .9em;max-width:72ch}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--paper)}
+.lead{font-size:14px;color:var(--mute);max-width:70ch}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.seal{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:7px;background:var(--seal);color:#fff;font:700 18px/1 "Noto Serif Display",serif;flex:none}
+.sec-title{display:flex;align-items:center;gap:14px}
+/* hero */
+.hero{background:var(--jade);color:#f2fbf8;padding-bottom:0}
+.hero a{color:#bff3e6}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(28px,4.6vw,52px);color:#fff}
+.hero .sub{font-size:15px;color:#cfe9e2;margin-top:14px;max-width:46ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden}
+.facts div{background:var(--jade);padding:10px 14px}
+.facts b{display:block;font-size:17px;color:#fff;white-space:nowrap}
+.facts span{font-size:13px;color:#bcdcd4}
+.route{margin-top:22px;background:rgba(0,0,0,.18);border-radius:18px 18px 0 0;padding:18px 8px 10px}
+.fig{position:relative;height:200px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav.toc a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--jade);color:#fff;border-color:var(--jade);outline:none}
+@media(max-width:899px){nav.toc{position:static}}
+/* day cards */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;text-decoration:none;color:var(--ink);font-weight:400}
+.day .top{padding:9px 14px;color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.day .top b{font:700 18px/1 "Noto Serif Display",serif}
+.day .top span{font-size:13px;opacity:.92;white-space:nowrap}
+.day .body{padding:9px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.day h4{margin:0;font-size:15px}
+.day ul{margin:0;padding-left:16px;font-size:13px;color:var(--mute)}
+.day .sleep{margin-top:auto;font-size:13px;font-weight:700;border-top:1px dashed var(--line);padding-top:8px}
+.day:hover{border-color:var(--jade2)}
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr) 104px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.ticket .main{padding:14px 16px}
+.ticket .stub{background:var(--jade);color:#fff;padding:18px 14px;border-left:2px dashed rgba(255,255,255,.5);display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.ticket .stub b{font-size:18px}
+.ticket .stub span{font-size:12px;opacity:.85}
+.legs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;margin:10px 0 14px}
+.legs .code{font:700 clamp(24px,3vw,30px)/1 "Noto Serif Display",serif}
+.legs .time{font-size:14px;color:var(--mute)}
+.legs .plane{height:2px;background:repeating-linear-gradient(90deg,var(--seal) 0 8px,transparent 8px 14px);position:relative}
+.legs .plane::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left-color:var(--seal)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px;font-size:13px}
+.kv span{display:block;color:var(--mute);font-size:12px}
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--jade);color:#fff;text-align:left;font-weight:700;font-size:13px;padding:8px 12px;white-space:nowrap}
+td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--paper)}
+.nw{white-space:nowrap}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+/* schedule */
+#schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;align-items:start}
+.dayblock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.dayhead{color:#fff;padding:11px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+.dayhead h3{color:#fff}
+.dayhead .meta{font-size:12.5px;opacity:.95}
+.dayhead .num{font:700 12.5px/1 "Plus Jakarta Sans",sans-serif;opacity:.9;margin-bottom:6px}
+.sched{list-style:none;margin:0;padding:6px 0}
+.sched li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;padding:6px 16px;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched .t{font:800 13.5px/1.4 "Plus Jakarta Sans",sans-serif;white-space:nowrap;color:var(--jade2)}
+.sched .w{font-weight:700;font-size:14px;line-height:1.4}
+.sched .h{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.sched .h b{color:var(--ink);font-weight:600}
+.eat{padding:8px 16px;background:var(--paper);border-top:1px solid var(--line);font-size:13px}
+.sleepbar{padding:12px 22px;font-weight:700;font-size:14px;border-top:1px solid var(--line)}
+/* grids */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;background:var(--bg)}
+.card h4{margin:0 0 6px;font-size:15px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:4px 0}
+.sights{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sight{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:13px;display:flex;flex-direction:column;gap:3px}
+.sight b{font-size:14px}
+.sight .dn{font-size:12px;font-weight:700;color:var(--seal)}
+.sight .mu{color:var(--mute)}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.pays ol,.pays ul{margin:0;padding-left:18px}
+.mu{color:var(--mute);font-size:13px;margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:14px;font-size:13px;font-weight:600}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cityh{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-weight:800;font-size:15px}
+.cityh i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sight{flex-direction:row;align-items:flex-start;gap:10px}
+.sight .badge{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.sight .txt{display:flex;flex-direction:column;gap:2px}
+.opt{font-size:11.5px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:4px;white-space:nowrap}
+.bookbox{padding:10px 16px 12px;border-top:1px solid var(--line);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid var(--jade2);font-size:12.5px;font-weight:600;text-decoration:none;color:var(--jade2);background:var(--bg)}
+a.chip:hover{background:var(--jade2);color:#fff}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.act{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:4px;font-size:13px}
+.act b{font-size:14.5px}
+.act .tag{font-size:12px;font-weight:700}
+.act .go{margin-top:auto;padding-top:6px}
+.tiers td{min-width:170px}
+.tiers .pk{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--seal);border-radius:999px;padding:0 7px;margin-left:4px}
+.tiers .nt{display:block;font-size:12.5px;color:var(--mute)}
+
+/* app mode */
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1000px}
+.view{display:none}
+.view.on{display:block}
+.appbar{position:sticky;top:0;z-index:10;background:var(--jade);color:#fff;padding:10px max(4vw,14px)}
+.ab-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.ab-in b{display:block;font-size:15px;line-height:1.2}
+.ab-in span#abSub{font-size:12px;color:#bcdcd4}
+.seal.sm{width:30px;height:30px;font-size:15px;border-radius:6px}
+.hero{padding-top:18px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabbar button{appearance:none;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px/1.2 "Plus Jakarta Sans",sans-serif;min-height:48px;cursor:pointer;border-radius:12px}
+.tabbar button .ic{width:22px;height:22px}
+.tabbar button[aria-current=page]{color:var(--jade2);background:color-mix(in srgb,var(--jade2) 10%,transparent)}
+.tabbar button:focus-visible{outline:2px solid var(--jade2)}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:560px;border:1px solid var(--line);border-radius:20px;padding:6px}}
+.daynav{position:sticky;top:50px;z-index:6;display:flex;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:6px}
+.dchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-snap-type:x mandatory}
+.dchip{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 10px;font:700 12.5px/1.25 "Plus Jakarta Sans",sans-serif;text-align:center;min-width:64px;min-height:44px;cursor:pointer}
+.dchip small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.dchip[aria-pressed=true]{color:#fff;border-color:transparent}
+.dchip[aria-pressed=true] small{color:rgba(255,255,255,.85)}
+.arrow{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+#schedule{display:block}
+#schedule .dayblock{display:none}
+#schedule .dayblock.on{display:block}
+.toggle{cursor:pointer;border:0;font:inherit}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:var(--hz)}
+@media print{.appbar,.tabbar,.daynav{display:none}.view{display:block!important}#schedule .dayblock{display:block!important}}
+/* visa steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;font-size:14px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.steps>li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font:700 16px/1 "Noto Serif Display",serif}
+.steps h4{margin:2px 0 4px;font-size:15px}
+.steps p{margin:0}
+.steps ul,.steps ol{margin:4px 0 0;padding-left:20px}
+.callout{border-left:4px solid var(--seal);background:var(--paper);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0;font-size:14px}
+.check{list-style:none;padding:0;margin:0}
+.check li{padding-left:28px;position:relative;margin:6px 0}
+.check li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border:2px solid var(--jade2);border-radius:4px}
+footer{background:var(--jade);color:#cfe9e2;font-size:14px}
+footer a{color:#bff3e6}
+@media(max-width:860px){.hero-top{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .fig{height:330px}
+ .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ticket{grid-template-columns:minmax(0,1fr)}
+ .ticket .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.5);flex-direction:row;flex-wrap:wrap}
+ .sched li{grid-template-columns:44px minmax(0,1fr);gap:2px 10px;padding:6px 12px}
+ .eat,.sleepbar{padding:12px 16px}
+ table{font-size:13px}
+ th,td{padding:8px 10px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}
+ .stack td{display:block;position:relative;border:0;padding:3px 12px 3px calc(7.5em + 22px)}
+ .stack td::before{content:attr(data-l);position:absolute;left:12px;width:7.5em;font-weight:700;color:var(--mute)}
+ .stack td:empty{display:none}
+}
+@page{margin:10mm}
+@media print{body{font-size:10pt}.band{padding:10px 0}nav.toc{display:none}.fig{height:170px}#schedule{grid-template-columns:repeat(2,minmax(0,1fr))}.acts,.sights{grid-template-columns:repeat(4,minmax(0,1fr))}.pays{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(5,minmax(0,1fr))}.dayblock,.ticket,.card,.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-water" viewBox="0 0 24 24"><path d="M3 14 Q12 3 21 14"/><path d="M2 14h20"/><path d="M3 19q2-2 4.5 0t4.5 0t4.5 0t4.5 0"/></symbol>
+<symbol id="i-nature" viewBox="0 0 24 24"><path d="M2 20 9 7l4 6 3-4 6 11Z"/></symbol>
+<symbol id="i-temple" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5"/><path d="M6 13l6-3.5 6 3.5"/><path d="M8 20v-7M16 20v-7M4 20h16"/></symbol>
+<symbol id="i-garden" viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.5"/><circle cx="12" cy="5.5" r="2.5"/><circle cx="16.5" cy="10" r="2.5"/><circle cx="7.5" cy="10" r="2.5"/><circle cx="12" cy="14.5" r="2.5"/><path d="M12 17v4"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11Z"/><path d="M9 20v-5h6v5"/></symbol>
+<symbol id="i-street" viewBox="0 0 24 24"><path d="M12 2v3M8 6h8"/><path d="M7.5 6q-1.5 6 0 11h9q1.5-5 0-11"/><path d="M8 17h8M12 17v4"/></symbol>
+<symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5Z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/></symbol>
+<symbol id="i-view" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V22M8 22h8M9 13h6M10 17h4"/></symbol>
+</svg>
+
+<div class="appbar"><div class="ab-in"><span class="seal sm">游</span><div><b>China Spring Journey</b><span id="abSub">Mar 21 to 30, 2027</span></div></div></div>
+<header class="band hero view" data-tab="trip">
+ <div class="wrap">
+  <div class="hero-top">
+   <div>
+    <h1>China Spring Journey 2027</h1>
+    <p class="sub">Shanghai, Wuzhen, Hangzhou, Wangxian Valley, Suzhou and Wuxi. Nine days by high-speed rail, water town to cliff valley to the Bund.</p>
+   </div>
+   <div class="facts">
+    <div><b>Mar 21 to 30</b><span>2027, Sunday to Tuesday</span></div>
+    <div><b>8 nights</b><span>5 bases, 1 day trip</span></div>
+    <div><b>2 travellers</b><span>Gabriel Jocson IV, Jefferson Ko</span></div>
+    <div><b>PNR NX2VFB</b><span>Juneyao Air, MNL and PVG</span></div>
+   </div>
+  </div>
+  <div class="route"><div class="fig" id="routeFig" role="img" aria-label="Route map: Shanghai Pudong, Wuzhen, Hangzhou, Wangxian Valley, Suzhou with Wuxi, Shanghai"><svg id="routeSvg"></svg></div></div>
+ </div>
+</header>
+
+
+<section class="band view" id="glance" data-tab="trip"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">览</span><h2>Trip at a glance</h2></div><p class="lead" style="margin:0">Tap a day to jump to its full schedule.</p></div>
+ <div class="days" id="dayCards"></div>
+</div></section>
+
+<section class="band view alt" id="flights" data-tab="trip"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">航</span><h2>Flights</h2></div><p class="lead" style="margin:0">Juneyao Air, booked Nov 25, 2026. Total USD 634.80 for 2 adults.</p></div>
+ <div class="tickets" id="tickets"></div>
+ <div class="callout"><b>Baggage watch:</b> hand baggage is only <b>1 piece, 5 kg</b> each; checked is 1 piece, 23 kg each. Juneyao recommends arriving at the airport 2.5 hours before departure. Customer service +86 21 95520, customercare@juneyaoair.com.</div>
+</div></section>
+
+<section class="band view" id="hotels" data-tab="trip"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">宿</span><h2>Hotels</h2></div><p class="lead" style="margin:0">Use this table for the visa form. Book refundable rates.</p></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Dates</th><th>Nights</th><th>Hotel</th><th>Address</th><th>Phone</th><th>Why</th></tr></thead><tbody id="hotelRows"></tbody></table></div>
+ 
+ <h3 style="margin:22px 0 6px">Hotel options by budget</h3>
+ <p class="lead" style="margin:0 0 12px">All well-reviewed and well located. The starred one in each row is the pick used above and in the visa file; if you switch, update the visa itinerary too.</p>
+ <div class="scroll"><table class="stack tiers"><thead><tr><th>City</th><th>High</th><th>Mid-high</th><th>Mid</th><th>Lower-mid</th></tr></thead><tbody id="tierRows"></tbody></table></div>
+</div></section>
+
+<section class="band view alt" id="around" data-tab="book"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">行</span><h2>Getting around</h2></div><p class="lead" style="margin:0">Trains, metro and Didi. No private car needed.</p></div>
+ <div class="two" style="margin-bottom:20px">
+  <div class="card"><h4>Apps to set up before you fly</h4><ul>
+   <li><b>Trip.com</b> for trains, tickets and hotels, in English with foreign cards</li>
+   <li><b>Alipay</b> for paying almost everything; Didi and Metro QR live inside it</li>
+   <li><b>Didi</b> for taxis and the Wangxian Station Bus</li>
+   <li><b>Amap</b> or Apple Maps; Google Maps is unreliable in China</li>
+   <li>A translator with offline Chinese</li></ul></div>
+  <div class="card"><h4>Rail rules that matter</h4><ul>
+   <li>Book on Trip.com with your passport; the passport is your ticket at the gate</li>
+   <li>Airport-style security: <a href="https://globaltripdiaries.com/?p=7012">arrive 30 to 40 min early</a></li>
+   <li>Check station names: <b>Suzhou Station</b> for the old town; Shanghai has Hongqiao, Shanghai and Shanghai South</li>
+   <li>Take 1st class on the two long legs for space and luggage room</li></ul></div>
+ </div>
+ <h3 style="margin:4px 0 10px">Airport transfer options</h3>
+ <div class="pays" style="margin-bottom:20px">
+  <div class="card"><h4><span class="pill" style="background:var(--seal)">Arrival</span> PVG to Wuzhen, Mar 21</h4><ol>
+   <li><b>Didi (recommended):</b> about 1h30, <a href="https://www.rome2rio.com/s/Wuzhen/Pudong">CNY 390 to 470 per car</a>. Book in Alipay or Didi at the pickup zone.</li>
+   <li><b>Pre-booked private car:</b> driver waits with a name sign. <a href="https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/">Klook PVG transfers</a> or <a href="https://www.klook.com/activity/153016-shanghai-to-hangzhou-8-hours-round-trip-by-chartered/">Klook car charter to Wuzhen and Hangzhou</a>.</li>
+   <li><b>Budget:</b> <a href="https://www.trip.com/ask/travel-question/pudong-airport-to-hongqiao-airport.html">Airport Link Line</a> to Hongqiao (40 min, CNY 26), G-train to Tongxiang (about 40 min), Didi to Wuzhen. About 2h45 total.</li></ol></div>
+  <div class="card"><h4><span class="pill" style="background:var(--sh)">Departure</span> The Bund to PVG, Mar 29</h4><ol>
+   <li><b>Metro + Maglev (recommended):</b> Line 2 to Longyang Road, then <a href="https://www.trip.com/guide/transport/shanghai-maglev-train.html">Maglev, 8 min, CNY 50</a>. Last Maglev about 21:40.</li>
+   <li><b>Didi or hotel car:</b> about 50 to 60 min door to door, easiest with bags.</li>
+   <li><b>Pre-booked private car:</b> <a href="https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/">Klook PVG transfers</a>; city transfers <a href="https://www.klook.com/en-SG/airport-transfers/city/59-shanghai-airport">start around EUR 35 for 2 people</a>.</li>
+   <li><b>Cheapest:</b> Metro Line 2 all the way to PVG, <a href="https://english.shanghai.gov.cn/en-Transportation/20231214/649e06ea38f74aaeb573fa2debbe97d3.html">about CNY 7, around 1h from People's Square</a>.</li></ol></div>
+ </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Leg</th><th>Recommended</th><th>Time</th><th>Cost (approx.)</th><th>Backup</th></tr></thead><tbody id="legRows"></tbody></table></div>
+</div></section>
+
+<section class="band view" id="pay" data-tab="book"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">付</span><h2>Paying and booking</h2></div><p class="lead" style="margin:0">China is mostly cashless. Set up two ways to pay before you fly.</p></div>
+ <div class="pays">
+  <div class="card pay1"><h4><span class="pill" style="background:var(--sh)">Main</span> Alipay with your Visa or Mastercard</h4><ol>
+   <li>Download Alipay, sign up with your PH mobile number</li>
+   <li>Complete passport real-name verification; <a href="https://chinafortravelers.com/tools/visa-checker/ph/">allow 24 to 72h</a></li>
+   <li>Link a Visa or Mastercard credit card</li>
+   <li>Turn on Transport inside Alipay for metro and bus QR</li></ol>
+   <p class="mu">Foreign-card payments are <a href="https://english.ckgsb.edu.cn/knowledge/article/mobile-payments-in-china-look-at-the-future-of-digital-payments">fee-free under CNY 200, 3% above</a>. Limits are <a href="https://www.trip.com/guide/info/alipay-vs-wechat-pay.html">USD 5,000 per transaction, USD 50,000 a year</a>.</p></div>
+  <div class="card"><h4><span class="pill" style="background:var(--hz)">Backup</span> GCash Global Pay</h4><ul>
+   <li>Works in mainland China at <a href="https://help.gcash.com/hc/en-us/articles/7540023800601-Countries-accepting-GCash-QR-Payment">Alipay+ partner merchants, if your GCash is fully verified</a></li>
+   <li>Pay with Scan-to-Pay on the merchant's QR, <a href="https://newsbytes.ph/?p=102783">with no service fees</a></li>
+   <li>Check your GCash limit and turn on Global Pay before the trip</li></ul></div>
+  <div class="card"><h4><span class="pill" style="background:var(--wz)">Backup</span> WeChat Pay</h4><ul>
+   <li>Link a foreign card in WeChat, then Me, Services, Wallet</li>
+   <li>The 3% fee is <a href="https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html">waived on card payments under CNY 200</a></li>
+   <li>Handy where a stall only shows a WeChat QR</li></ul></div>
+  <div class="card"><h4><span class="pill" style="background:var(--seal)">Also</span> Cash and cards</h4><ul>
+   <li>Carry some CNY cash for small vendors and tips at temples</li>
+   <li>Visa and Mastercard work at big hotels and malls, not small shops</li>
+   <li>Pay hotels, trains and tickets ahead on Trip.com with your PH card to skip the 3% wallet fee</li></ul></div>
+ </div>
+ <h3 style="margin:22px 0 4px">Tickets to book</h3>
+ <p class="lead" style="margin:0" id="progTxt"></p><div class="prog"><i id="progBar"></i></div><p class="mu" style="margin:0 0 10px">Tap a status to mark it booked. Saved on this device only.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>For</th><th>Where to book</th><th>When to book</th><th>Status</th></tr></thead><tbody id="bookRows"></tbody></table></div>
+</div></section>
+
+<section class="band view alt" id="itinerary" data-tab="days"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">程</span><h2>Full itinerary</h2></div><p class="lead" style="margin:0">Times include travel and buffer. Shift each day around your booked train.</p></div>
+ <div class="daynav"><button class="arrow" id="dPrev" aria-label="Previous day">&lsaquo;</button><div class="dchips" id="dChips"></div><button class="arrow" id="dNext" aria-label="Next day">&rsaquo;</button></div>
+ <div id="schedule"></div>
+</div></section>
+
+<section class="band view" id="sights" data-tab="explore"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">景</span><h2>Must-see places</h2></div><p class="lead" style="margin:0">Grouped by city. Guide links have photos and maps. "Optional" spots are near your route if you have time.</p></div>
+ <div class="legend" id="legend"></div>
+ <div id="sightRows"></div>
+</div></section>
+
+<section class="band view alt" id="food" data-tab="explore"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">食</span><h2>Food and restaurants</h2></div><p class="lead" style="margin:0">Stars from the <a href="https://www.michelin.com/en/publications/products-and-services/michelin-guide-shanghai-jiangsu-zhejiang">2026 Michelin Guide Shanghai, Jiangsu, Zhejiang</a> unless marked 2025.</p></div>
+ <div class="days" id="dishCards" style="margin-bottom:22px"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>City</th><th>Restaurant</th><th>Michelin</th><th>Why go</th><th>When</th></tr></thead><tbody id="foodRows"></tbody></table></div>
+ <p class="lead" style="margin-top:14px">Book starred tables 2 to 4 weeks ahead via your hotel concierge. Search the Chinese name in Dianping or Amap for live queues and branches.</p>
+</div></section>
+
+<section class="band view" id="more" data-tab="explore"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">游</span><h2>More options: activities and side trips</h2></div><p class="lead" style="margin:0">Not in the main plan. Add one where a day has room.</p></div>
+ <h3 style="margin:0 0 10px">Activities and experiences to book</h3>
+ <div class="acts" id="acts"></div>
+ <h3 style="margin:22px 0 10px">Places and side trips</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>Near</th><th>Why go</th><th>Getting there</th><th>Would replace</th></tr></thead><tbody id="moreRows"></tbody></table></div>
+</div></section>
+
+<section class="band view alt" id="visa" data-tab="info"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">签</span><h2>China visa for Philippine passports</h2></div><p class="lead" style="margin:0">Tourist (L) visa, applied in Manila.</p></div>
+ <div class="callout"><b>When:</b> the Manila visa center <a href="https://bio.visaforchina.cn/MNL3_EN/qianzhengyewu">recommends applying about three months before travel</a> and submitting online <a href="https://visaforchina.cn/MNL3_EN/tanchuanggonggao/247214579984240640.html">at least 30 days before</a>. For a Mar 21 trip the window is late Dec 2026 to Feb 19, 2027. <b>Target: submit online in the first half of January 2027.</b></div>
+ <ol class="steps">
+  <li><div><h4>Prepare documents (December)</h4><ul class="check">
+   <li>Passport valid 6+ months past entry, 2 blank pages</li>
+   <li>Digital photo 33 x 48 mm, white background</li>
+   <li>Round-trip flight: HO1566 Mar 21 and HO1565 Mar 29 (PNR NX2VFB)</li>
+   <li>Hotel bookings for all 8 nights (Hotels section)</li>
+   <li>This itinerary, printed or saved as PDF</li>
+   <li>Proof of funds (bank certificate or statements) and certificate of employment</li></ul>
+   <p class="h" style="font-size:14px;color:var(--mute)">Requirements per <a href="https://chinafortravelers.com/tools/visa-checker/ph/">chinafortravelers.com</a> and <a href="https://ph.trip.com/guide/visa/china-visa.html">Trip.com</a>.</p></div></li>
+  <li><div><h4>Fill in the online form</h4><ol>
+   <li>Open the <a href="https://bio.visaforchina.cn/MNL3_EN/qianzhengyewu">Manila visa center site</a> and create an account.</li>
+   <li>Choose "Fill in a Form" and confirm the <a href="https://pdf.visaforchina.cn/MNL4_EN/tongzhigonggao/551580272580235305.html">Manila visa center</a> as your location. A Windows computer works best.</li>
+   <li>Complete the nine parts (personal, travel, family, work) and upload your documents.</li>
+   <li>Click <b>Submit</b> on the Pay page, or it stays <a href="https://bio.visaforchina.cn/MNL3_EN/tongzhigonggao/430934746541985792.html">"PENDING PAYMENT"</a>. Manila has no online payment; you pay at the center.</li></ol></div></li>
+  <li><div><h4>Wait for the online review</h4><p>Watch your email for approval, then print the attached <b>Visa Application Certificate</b>. Passing the review does not guarantee the visa.</p></div></li>
+  <li><div><h4>Walk in at the visa center</h4><p><a href="https://bio.visaforchina.cn/MNL3_EN/tongzhigonggao/430934746541985792.html">No appointment needed</a> once you have the certificate. Bring your original passport, the printed certificate and printed copies of everything you uploaded. Fingerprints are taken and the fee is paid at the counter. Optional VIP or form-filling help is <a href="https://bio.visaforchina.cn/MNL4_EN/qianzhengyewu">PHP 1,848 per person</a>.</p></div></li>
+  <li><div><h4>Collect your passport</h4><p>Regular service: <a href="https://pdf.visaforchina.cn/MNL4_EN/tongzhigonggao/551580272580235305.html">collection on the 4th working day</a> after submission. Check the sticker: name, passport number, entries, validity and duration of stay.</p></div></li>
+ </ol>
+ <p class="lead" style="margin-top:16px"><b>Fees:</b> one published list gave <a href="https://philstarlife.com/living/486969-what-youll-need-chinese-visa-application">PHP 2,898 regular, 4,922 express, 6,446 rush (single entry)</a>, and a <a href="https://www.visa-requirements.io/visa-requirements/china/from/filipino-passport-holders/">25% reduction was listed through Dec 31, 2026</a>. Confirm the 2027 rate on the visa center's fee page in January.</p>
+</div></section>
+
+<section class="band view" id="notes" data-tab="info"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">记</span><h2>Notes</h2></div></div>
+ <div class="two">
+  <div class="card"><h4>Shanghai: why 2 nights, not 3</h4><p>The flight leaves at 22:30, so Mon Mar 29 is a full extra Shanghai day. Two nights give about 2.5 days (Sat afternoon, all of Sunday, Monday until 18:00), enough for the Bund, Yu Garden, the French Concession, Lujiazui and a river cruise without rushing. A 3rd night would cost a Hangzhou or Suzhou night, where the late-March seasonal sights are.</p></div>
+  <div class="card"><h4>Why commute, not a private car</h4><p>High-speed rail beats driving on most legs, and Didi covers the gaps for far less than a chartered car. The legs with no train (PVG to Wuzhen, Shangrao to Wangxian Valley, the Wuxi sights) use Didi or the scenic-area shuttle.</p></div>
+  <div class="card"><h4>Season bonus</h4><p>Wuxi's Yuantouzhu cherry blossoms usually <a href="https://mychina.guide/questions/when-where-best-place-experience-cherry-blossoms-wuxi">peak mid to late March</a>, and Hangzhou's pre-Qingming Longjing tea picking runs <a href="https://www.trip.com/guide/attraction/longjing-tea.html">late March to Qingming (Apr 4 to 5)</a>. Expect about 10 to 18&deg;C (approximate) with some rain. The Yuantouzhu night festival and the Wangxian bus times are from 2026; recheck in early March.</p></div>
+  <div class="card"><h4>Prep checklist</h4><ul class="check">
+   <li><b>Now:</b> book refundable hotels; confirm PVG terminal</li>
+   <li><b>January:</b> visa online, then walk in; set up Alipay (allow 24 to 72h to verify)</li>
+   <li><b>Early March:</b> trains for Mar 22, 24, 25, 27; starred restaurants; festival dates</li>
+   <li><b>1 week before:</b> Lingyin slot, Wangxian ticket, Humble Administrator's Garden and Suzhou Museum slots, Shanghai Tower and cruise</li>
+   <li><b>Phone:</b> China eSIM that works with Google, Gmail and Viber; offline maps and translator</li>
+   <li><b>Pack:</b> layers, rain jacket, walking shoes, power bank in carry-on (5 kg limit), some CNY cash</li></ul></div>
+ </div>
+</div></section>
+
+<footer class="band view" data-tab="info"><div class="wrap">
+ <p><b>Sources:</b> <a href="https://bio.visaforchina.cn/MNL3_EN/qianzhengyewu">Manila visa center</a>, <a href="https://www.michelin.com/en/publications/products-and-services/michelin-guide-shanghai-jiangsu-zhejiang">Michelin Guide 2026</a>, <a href="https://rachelgouk.com/michelin-guide-shanghai-2026-starred-restaurants-bib-gourmands/">Shanghai Michelin list</a>, <a href="https://globaltripdiaries.com/?p=7012">Wangxian by train</a>, <a href="https://mychina.guide/blog/wangxian-valley-to-suzhou-train-guide">Wangxian to Suzhou</a>, <a href="https://chinafortravelers.com/guides/wuzhen-ancient-town/">Wuzhen guide</a>, <a href="https://chinafortravelers.com/guides/lingyin-temple-hangzhou/">Lingyin rules</a>, <a href="https://subsites.chinadaily.com.cn/GoWuxi/2026-03/13/c_1167921.htm">Yuantouzhu transport</a>, <a href="https://www.trip.com/guide/transport/shanghai-maglev-train.html">Maglev guide</a>. Prices and hours checked Nov 29, 2026.</p>
+</div></footer>
+
+<nav class="tabbar" aria-label="App sections">
+ <button data-go="trip"><svg class="ic"><use href="#i-view"/></svg><span>Trip</span></button>
+ <button data-go="days"><svg class="ic"><use href="#i-street"/></svg><span>Days</span></button>
+ <button data-go="explore"><svg class="ic"><use href="#i-temple"/></svg><span>Explore</span></button>
+ <button data-go="book"><svg class="ic"><use href="#i-building"/></svg><span>Book</span></button>
+ <button data-go="info"><svg class="ic"><use href="#i-museum"/></svg><span>Info</span></button>
+</nav>
+<script>
+{
+const C={wz:"var(--wz)",hz:"var(--hz)",wx:"var(--wx)",sz:"var(--sz)",sh:"var(--sh)",air:"var(--seal)"};
+const L=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
+
+const days=[
+{n:1,book:[["Didi from PVG (in Alipay or Didi app)", "https://www.rome2rio.com/s/Wuzhen/Pudong"], ["Or Klook private PVG transfer", "https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/"], ["Wuzhen Tong'an Inn", "https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn"], ["Wuzhen tickets (2-day combo at check-in)", "https://www.trip.com/guide/attraction/wuzhen.html"], ["Optional: Wuzhen Hanfu photoshoot", "https://ae.trip.com/things-to-do/detail/102388355"]],d:"Sun Mar 21",c:"wz",city:"Wuzhen",title:"Land, straight to the water town",hi:["Didi PVG to Wuzhen, 1h30","Xizha canals and night rowboat"],sleep:"Wuzhen Tong'an Inn",
+ rows:[["06:35","Land at PVG (HO1566)","Immigration, bags, customs; allow about 60 min"],
+ ["07:35","eSIM on, test Alipay, some CNY from an ATM","Arrivals hall"],
+ ["07:50","Didi to Wuzhen West Zone Visitor Center","Airport pickup zone, about 1h30, "+L("route info","https://www.rome2rio.com/s/Wuzhen/Pudong")],
+ ["09:30","Check in at the West Zone gate; hotel moves your bags","Buy the "+L("2-day combo for Xizha guests","https://chinafortravelers.com/guides/wuzhen-ancient-town/")+" at check-in"],
+ ["10:00","Breakfast, then sleep until about 14:00","Red-eye recovery"],
+ ["14:30","Xizha: Zhaoming Academy, old post office, blue-print dye workshop, Bailian Pagoda","On foot, "+L("Wuzhen guide","https://www.trip.com/guide/attraction/wuzhen.html")],
+ ["17:30","Early dinner by the canal","Dingsheng cake from the Lin family shop"],
+ ["18:45","Night rowboat on the canals",L("About CNY 180 per boat at night, max 6","https://nz.trip.com/moments/poi-wuzhen-dongzha-scenic-zone-100658")],
+ ["19:30","Night walk once the lights are on","Zone open to 22:00"]],
+ eat:"Dingsheng cake, shredded radish cake, Sanzhenzhai braised duck"},
+{n:2,book:[["G-train Tongxiang to Hangzhou East (schedules)", "https://travelchinaguide.com/cityguides/zhejiang/hangzhou/transport-nearby-cities.htm"], ["Four Seasons Hangzhou", "https://www.fourseasons.com/hangzhou/getting-here/"], ["Optional: West Lake Hanfu photoshoot", "https://www.klook.com/en-GB/activity/137494-hangzhou-traditional-national-costume-4-hours-experience"]],d:"Mon Mar 22",c:"hz",city:"Hangzhou",title:"East Zone, then West Lake",hi:["Sunrise in empty Xizha","Su Causeway, Leifeng at sunset"],sleep:"Four Seasons West Lake",
+ rows:[["06:30","Sunrise walk through empty Xizha","Best photos of Wuzhen"],
+ ["07:45","Breakfast, check out 08:45",""],
+ ["09:00","Dongzha: Mao Dun's Former Residence, shadow puppets, workshops",L("Free shuttle, about 1.5 km","https://www.trip.com/guide/attraction/wuzhen.html")+"; covered by your combo"],
+ ["11:00","Didi to Tongxiang Station","About 25 min"],
+ ["11:45","G-train Tongxiang to Hangzhou East",L("17 to 28 min","https://travelchinaguide.com/cityguides/zhejiang/hangzhou/transport-nearby-cities.htm")+", book on Trip.com"],
+ ["12:30","Didi to Four Seasons, check in","About 30 min"],
+ ["13:15","Lunch: Hangzhou classics","Jin Sha in the hotel, or Lou Wai Lou"],
+ ["14:45","West Lake: Su Causeway, boat to Three Pools Mirroring the Moon","Free hotel bikes or on foot"],
+ ["17:00","Leifeng Pagoda at sunset","Didi or walk from the causeway's south end"],
+ ["18:30","Dinner","See Food section"],
+ ["20:00","Evening walk, Hubin to Broken Bridge","Didi to Hubin"]],
+ eat:"West Lake fish in vinegar, Dongpo pork, Longjing shrimp"},
+{n:3,book:[["Lingyin and Feilai Feng reservation", "https://us.trip.com/things-to-do/detail/99476466"], ["Four Seasons tea plantation tour", "https://www.fourseasons.com/hangzhou/experiences/local-experiences/tea-plantation-tour/"], ["Optional: Romance of the Song Dynasty show", "https://www.klook.com/activity/38619-songcheng-hangzhou/"]],d:"Tue Mar 23",c:"hz",city:"Hangzhou",title:"Lingyin Temple and the tea villages",hi:["Lingyin and Feilai Feng","Meijiawu tea picking"],sleep:"Four Seasons West Lake",
+ rows:[["07:15","Breakfast",""],
+ ["08:00","Lingyin Temple and Feilai Feng carvings","Didi 10 min; scenic area "+L("free since Dec 2025, real-name reservation","https://chinafortravelers.com/guides/lingyin-temple-hangzhou/")+"; temple halls ticketed"],
+ ["11:00","Meijiawu: watch picking and wok roasting, tasting",L("About a 20 min drive","https://www.fourseasons.com/hangzhou/experiences/local-experiences/tea-plantation-tour/")+"; village "+L("free, picking costs extra","https://www.aaa.com/tripcanvas/attraction/meijiawu-tea-village-VA6381")],
+ ["12:30","Farmhouse lunch in Meijiawu","Ask for Longjing shrimp"],
+ ["14:00","Ridge path through tea fields to Longjing Village",L("On foot","https://www.trip.com/guide/attraction/longjing-tea.html")+"; buy tea with the origin label"],
+ ["16:30","Hotel, spa or rest","Didi"],
+ ["18:00","Hefang Street and Qinghefang, dinner","Didi, about 15 min"]],
+ eat:"Farmhouse tea meal; Lanxi Gourmet (Bib Gourmand) for dinner"},
+{n:4,book:[["G-train Hangzhou East to Shangrao", "https://ae.trip.com/transport/city/hgh-sqd/"], ["Wangxian Valley ticket", "https://www.trip.com/guide/attraction/wangxian-valley.html"], ["Xiansu hotel", "https://uk.trip.com/hotels/shangrao-hotel-detail-70861981/xiansu/review.html"], ["Shuttle bus: Didi > Station Bus", "https://globaltripdiaries.com/?p=7012"]],d:"Wed Mar 24",c:"wx",city:"Wangxian Valley",title:"Rail to the lantern-lit valley",hi:["G-train to Shangrao","Valley night illumination"],sleep:"Xiansu, inside the gates",
+ rows:[["07:30","Breakfast, check out 08:15",""],
+ ["08:20","Didi to Hangzhou East Station","30 to 40 min; arrive 30 to 40 min early"],
+ ["09:15","G-train Hangzhou East to Shangrao",L("1.5 to 2h, 2nd class CNY 120 to 180","https://www.trip.com/guide/attraction/wangxian-valley.html")],
+ ["11:00","Walk to Shangrao East Bus Station",L("Next door, under 5 min","https://globaltripdiaries.com/?p=7012")+"; book in Didi, Station Bus"],
+ ["11:30","Scenic-area bus to the Visitor Centre",L("About 1.5h, CNY 30","https://answers.travelchinaguide.com/question/906126.htm")+"; 2024 times 08:00, 09:00, 09:30, 11:30, 13:30, 14:30, 15:30"],
+ ["13:00","Drop bags at Xiansu, lunch",""],
+ ["14:30","Cliff village, waterfalls, Hu Family Ancestral Hall, plank walkway viewpoint",L("Ticket CNY 140, day and night","https://hellochinatrip.com/?p=50058")],
+ ["17:00","Rest at the hotel",""],
+ ["18:00","Dinner on Yanpu Old Street",L("Night market after dark","https://intotravelchina.com/fr/attractions/shangrao_attraction/wangxian_valley.html")],
+ ["18:45","Night illumination of the whole valley","The main event, stay 2 to 3 hours"],
+ ["20:00","Bonfire party in the square",L("Nightly at 20:00","https://nz.trip.com/moments/poi-vagoo-scenic-area-104144785")+"; "+L("open to 23:00","https://globaltripdiaries.com/?p=6991")]],
+ eat:"Street snacks on Yanpu Old Street"},
+{n:5,book:[["G-train Shangrao to Suzhou (book early)", "https://mychina.guide/blog/wangxian-valley-to-suzhou-train-guide"], ["Pan Pacific Suzhou", "https://www.panpacific.com/en/hotels-and-resorts/pp-suzhou.html"], ["Optional: Master of the Nets Night Garden", "https://www.wanderinchina.com/destinations/suzhou/master-of-the-nets-garden/"]],d:"Thu Mar 25",c:"sz",city:"Suzhou",title:"Valley mist, rail to Suzhou",hi:["Empty valley at dawn","Panmen and Pingjiang Road"],sleep:"Pan Pacific Suzhou",
+ rows:[["06:30","Walk the empty valley in the mist","Only possible because you slept inside"],
+ ["08:00","Breakfast, check out 08:45",""],
+ ["09:00","Didi or shuttle to Shangrao Station","About 1h"],
+ ["10:45","Direct G-train Shangrao to Suzhou",L("Fastest 2h36, about CNY 277","https://mychina.guide/blog/wangxian-valley-to-suzhou-train-guide")+"; last direct train is mid-afternoon"],
+ ["14:00","Suzhou Station, Didi to Pan Pacific","About 15 min"],
+ ["15:30","Panmen: Ruiguang Pagoda, water gate, Wumen Bridge","Free with your room card"],
+ ["17:30","Dinner on Guanqian Street","Songhelou or Deyuelou"],
+ ["19:30","Pingjiang Road canal street at night","Didi or walk"]],
+ eat:"Squirrel-shaped mandarin fish at Songhelou"},
+{n:6,book:[["Lingshan Grand Buddha ticket", "https://www.chinaxiantour.com/jiangsu-travel-guide/lingshan-grand-buddha"], ["Or private car tour Lingshan + Nianhua Bay", "https://uk.trip.com/things-to-do/detail/105879172/"], ["Yuantouzhu transport and shuttles", "https://subsites.chinadaily.com.cn/GoWuxi/2026-03/13/c_1167921.htm"]],d:"Fri Mar 26",c:"sz",city:"Wuxi day trip",title:"Giant Buddha and cherry blossoms",hi:["Lingshan and Nianhua Bay","Yuantouzhu blossoms, night viewing"],sleep:"Pan Pacific Suzhou",
+ rows:[["07:30","Didi Suzhou to Lingshan","About 1h15"],
+ ["08:45","Lingshan Grand Buddha, Nine Dragons, Brahma Palace",L("CNY 210, 07:00 to 17:00","https://www.chinaxiantour.com/jiangsu-travel-guide/lingshan-grand-buddha")],
+ ["11:30","Nianhua Bay streets, lunch",L("15 min from Lingshan","https://sg.trip.com/travel-guide/attraction/wuxi/lingshan-giant-buddha-75721")+", "+L("CNY 120","https://en.wuxi.gov.cn/2018-12/13/c_403296.htm")],
+ ["13:30","Didi to Yuantouzhu, Taihu Lake","About 40 min; festival traffic control, see "+L("transport guide","https://subsites.chinadaily.com.cn/GoWuxi/2026-03/13/c_1167921.htm")],
+ ["14:15","Cherry Blossom Valley, Changchun Bridge, ferry to Taihu Fairy Island","Festival ran "+L("Mar 1 to Apr 15 in 2026","https://en.wuxi.gov.cn/2026-02/27/c_1162629.htm")],
+ ["18:00","Night cherry blossoms, if running","2026 had "+L("extended hours Mar 20 to 31","https://en.wuxi.gov.cn/2026-03/17/c_1168903.htm")+"; confirm in early March"],
+ ["19:45","Didi to Wuxi Station, train to Suzhou","About 30 min plus a short ride"],
+ ["21:00","Late dinner near the hotel","Lighter day: skip Lingshan, give Yuantouzhu the whole day"]],
+ eat:"Wuxi spare ribs, sweet Wuxi xiaolongbao"},
+{n:7,book:[["Humble Administrator's Garden ticket", "https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/"], ["G-train Suzhou to Shanghai", "https://www.trip.com/trains/china/route/shanghai-to-suzhou/"], ["The Peninsula Shanghai", "https://www.peninsula.com/en/shanghai/special-offers/spa/pamper-yourself-with-facial-treatment"], ["Huangpu night cruise", "https://sg.trip.com/things-to-do/experiences/shanghai-local-tour-guides/"]],d:"Sat Mar 27",c:"sh",city:"Shanghai",title:"Gardens, then the Bund",hi:["Humble Administrator's Garden at opening","Bund blue hour, river cruise"],sleep:"The Peninsula Shanghai",
+ rows:[["07:00","Didi to Humble Administrator's Garden","About 20 min"],
+ ["07:30","Humble Administrator's Garden at opening",L("CNY 70 off-peak","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/")+"; real-name booking, Saturdays sell out"],
+ ["09:30","Suzhou Museum (I.M. Pei), next door","Free, book a slot"],
+ ["11:30","Lunch: Suzhou noodles",L("Tong De Xing, Bib Gourmand","https://guide.michelin.com/en/jiang-su/suzhou_1031079/restaurant/tong-de-xing-jiayu-fang")],
+ ["12:45","Check out, Didi to Suzhou Station","About 15 min"],
+ ["13:45","G-train to Shanghai Hongqiao",L("23 to 40 min","https://chinafortravelers.com/tools/rail-map/shanghai-to-suzhou/")],
+ ["14:30","Metro Line 10 to East Nanjing Road, walk to hotel","Or Didi, about 40 min"],
+ ["16:30","Walk the Bund, north to south",""],
+ ["18:15","Blue hour over Lujiazui","Bund promenade"],
+ ["19:30","Dinner","Yi Long Court (1 star, in hotel) or Lao Zheng Xing (1 star)"],
+ ["21:00","Huangpu River night cruise","Bund piers, book on Trip.com"]],
+ eat:"Shanghainese at Lao Zheng Xing"},
+{n:8,book:[["Shanghai Tower ticket", "https://us.trip.com/guide/attraction/shanghai-tower-tickets.html"], ["Tower + river cruise combo", "https://www.headout.com/shanghai-tower-tickets/shanghai-tower-observatory-huangpu-river-cruise-tickets-e-48587/?scrollTo=Highlights"], ["Optional: ERA acrobatics show, 19:30", "https://sg.trip.com/things-to-do/detail/99908308"]],d:"Sun Mar 28",c:"sh",city:"Shanghai",title:"Old town, Concession, Tower",hi:["Yu Garden and xiaolongbao","Shanghai Tower at sunset"],sleep:"The Peninsula Shanghai",
+ rows:[["08:15","Nanxiang Steamed Bun (Bib Gourmand)","Didi 10 min; go early, Sunday queues"],
+ ["09:00","Yu Garden and City God Temple lanes","Tickets on Trip.com"],
+ ["11:30","Xintiandi, lunch","Didi or Metro Line 10"],
+ ["13:30","Wukang Road, Wukang Mansion, Anfu Road","Didi, then walk"],
+ ["16:30","To Lujiazui","Metro Line 2 or Didi"],
+ ["17:00","Shanghai Tower deck through sunset",L("CNY 180 adult","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html")+", 118th floor"],
+ ["19:30","Dinner in Pudong or on the Bund",""]],
+ eat:"Xiaolongbao, hong shao rou, crab roe noodles"},
+{n:9,book:[["Maglev to PVG", "https://www.trip.com/guide/transport/shanghai-maglev-train.html"], ["Or Klook private transfer to PVG", "https://www.klook.com/airport-transfers/service/pvg-shanghai-pudong-international-airport/"], ["Juneyao online check-in (PNR NX2VFB)", ""]],d:"Mon Mar 29",c:"air",city:"Fly home",title:"Last Shanghai day",hi:["Nanjing Road, Jing'an Temple","HO1565 at 22:30"],sleep:"Arrive MNL 02:05, Tue",
+ rows:[["08:30","Shengjian bao at Da Hu Chun (Bib Gourmand)","Museums close Mondays: make it food and shopping"],
+ ["10:00","Nanjing Road East to People's Square, Jing'an Temple","Walk, then Metro Line 2"],
+ ["12:00","Check out, leave bags with concierge","Ask for late check-out"],
+ ["12:30","Lunch, West Nanjing Road shopping",""],
+ ["16:00","Foot massage or spa, collect bags",""],
+ ["18:00","Metro Line 2 to Longyang Road, Maglev to PVG",L("Maglev 8 min, CNY 50","https://www.trip.com/guide/transport/shanghai-maglev-train.html")+"; or Didi 50 to 60 min"],
+ ["19:00","At PVG: check in, immigration","Juneyao advises 2.5h before"],
+ ["22:30","Depart PVG on HO1565","Arrive Manila 02:05, Tue Mar 30"]],
+ eat:"Last xiaolongbao run before the airport"}
+];
+
+const tickets=[
+ {fl:"HO1566",d:"Sun, Mar 21, 2027",a:["MNL","03:10","Manila NAIA"],b:["PVG","06:35","Shanghai Pudong"],cab:"Z"},
+ {fl:"HO1565",d:"Mon, Mar 29, 2027",a:["PVG","22:30","Shanghai Pudong"],b:["MNL","02:05 +1","Manila NAIA"],cab:"T"}
+];
+
+const hotels=[
+ ["Mar 21 to 22","1","Wuzhen Tong'an Inn","https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn","No. 129 Xizha Street, Wuzhen, Tongxiang, Zhejiang 314501","Per confirmation","Inside the West Zone, free 24h transport inside"],
+ ["Mar 22 to 24","2","Four Seasons Hotel Hangzhou at West Lake","https://www.fourseasons.com/hangzhou/getting-here/","5 Lingyin Road, Xihu District, Hangzhou, Zhejiang 310013","+86 571 8829 8888","Lakeshore, near Lingyin and the tea villages"],
+ ["Mar 24 to 25","1","Xiansu, Wangxian Valley","https://uk.trip.com/hotels/shangrao-hotel-detail-70861981/xiansu/review.html","No. 1 Wanggu Lingguang Street, Wangxian Township, Guangxin District, Shangrao, Jiangxi","Per confirmation","One of three hotels inside the ticket gates"],
+ ["Mar 25 to 27","2","Pan Pacific Suzhou","https://www.panpacific.com/en/hotels-and-resorts/pp-suzhou.html","259 Xinshi Road, Gusu District, Suzhou, Jiangsu 215007","+86 512 6510 3388","Free Panmen Scenic Area entry with room card"],
+ ["Mar 27 to 29","2","The Peninsula Shanghai","https://www.peninsula.com/en/shanghai/special-offers/spa/pamper-yourself-with-facial-treatment","No. 32 The Bund, 32 Zhongshan Dong Yi Road, Huangpu, Shanghai 200002","+86 21 2327 2888","On the Bund, 10 min walk to Nanjing Road"]
+];
+
+const legs=[
+ ["Sun Mar 21","PVG to Wuzhen","Didi direct (red-eye plus bags)",L("About 1h30","https://www.rome2rio.com/s/Wuzhen/Pudong"),"CNY 390 to 470 per car",L("Airport Link","https://www.trip.com/ask/travel-question/pudong-airport-to-hongqiao-airport.html")+" to Hongqiao (40 min, CNY 26), G-train to Tongxiang, Didi"],
+ ["Mon Mar 22","Wuzhen to Hangzhou","Didi, G-train Tongxiang to Hangzhou East, Didi","About 1h30 total","Train CNY 20 to 40 plus Didis","Didi direct, about 1h15"],
+ ["Wed Mar 24","Hangzhou East to Shangrao","G-train, 1st class","1.5 to 2h","2nd class CNY 120 to 180",""],
+ ["Wed Mar 24","Shangrao to Wangxian","Scenic-area bus, Shangrao East Bus Station",L("1 to 1.5h","https://globaltripdiaries.com/?p=7012"),"CNY 30 each","Didi, about 1h"],
+ ["Thu Mar 25","Wangxian to Suzhou","Shuttle or Didi to Shangrao, direct G-train",L("Train from 2h36","https://mychina.guide/blog/wangxian-valley-to-suzhou-train-guide"),"About CNY 277","Via Shanghai Hongqiao"],
+ ["Fri Mar 26","Wuxi sights","Didi between sights, train back","Full day","Didi about CNY 300 to 500 total","Trip.com Wuxi day tour"],
+ ["Sat Mar 27","Suzhou to Shanghai","G-train to Hongqiao, Metro Line 10",L("23 to 40 min","https://chinafortravelers.com/tools/rail-map/shanghai-to-suzhou/"),"CNY 30 to 67",""],
+ ["Mon Mar 29","Bund to PVG","Metro Line 2, Maglev from Longyang Road",L("Maglev 8 min","https://www.trip.com/guide/transport/shanghai-maglev-train.html"),"CNY 50 plus metro","Didi, 50 to 60 min"]
+];
+
+const T={water:["Water town","#2b4a8b"],nature:["Nature","#3f7d4e"],temple:["Temple","#c8372d"],garden:["Garden","#b8466e"],building:["Heritage building","#0f6f78"],street:["Old street","#a85d12"],museum:["Museum","#6b4fa0"],view:["Viewpoint","#0e4d45"]};
+const TC="https://www.trip.com/";
+const sights=[
+ ["Wuzhen","wz",[
+  ["water","Xizha (West Zone) at night",1,L("CNY 150; combo 190","https://citiesinsider.com/country/china/wuzhen/tourism-&-hospitality/en"),"Canals lit after 19:00",L("Guide","https://www.trip.com/guide/attraction/wuzhen.html")],
+  ["water","Dongzha (East Zone)",2,L("CNY 110","https://chinafortravelers.com/guides/wuzhen-ancient-town/"),"Quieter, lived-in lanes",""],
+  ["building","Zhaoming Academy",1,"In Xizha ticket","Old library and academy",""],
+  ["building","Wuzhen Post Office",1,"In Xizha ticket","Send a postcard home",""],
+  ["street","Blue-print dye workshop",1,"In Xizha ticket","Indigo fabric drying racks",""],
+  ["museum","Muxin Art Museum",0,"Check Trip.com","Near Xizha; modern art in a canal-side building",""]]],
+ ["Hangzhou","hz",[
+  ["nature","West Lake and Su Causeway",2,"Free","Walk or bike the causeway",""],
+  ["nature","Bai Causeway and Broken Bridge",2,"Free","Classic evening stroll",""],
+  ["nature","Three Pools Mirroring the Moon",2,"Boat ticket","Island reached by lake boat",""],
+  ["view","Leifeng Pagoda",2,"Ticketed","Sunset over the lake",""],
+  ["temple","Lingyin Temple and Feilai Feng",3,"Scenic area free; halls ticketed","Real-name reservation",L("Guide","https://chinafortravelers.com/guides/lingyin-temple-hangzhou/")],
+  ["nature","Meijiawu and Longjing tea fields",3,"Free","Pre-Qingming picking season",L("Guide","https://www.trip.com/guide/attraction/longjing-tea.html")],
+  ["street","Hefang Street and Qinghefang",3,"Free","Old street, snacks, souvenirs",""],
+  ["museum","China National Tea Museum",0,"Check Trip.com","Near the Longjing tea hills",""],
+  ["nature","Nine Creeks in Misty Forest",0,"Free","Stream walk below the tea hills",""]]],
+ ["Wangxian Valley","wx",[
+  ["nature","Cliff village and waterfalls",4,L("CNY 140, day and night","https://hellochinatrip.com/?p=50058"),"Houses stacked on the cliff",L("Guide","https://www.trip.com/guide/attraction/wangxian-valley.html")],
+  ["view","Night illumination",4,"Same ticket","The main event, 18:45 onward",""],
+  ["view","Glass walkway",4,"Same ticket","Included in the main ticket",""],
+  ["street","Yanpu Old Street",4,"Same ticket","Night market after dark",""],
+  ["building","Hu Family Ancestral Hall",4,"Same ticket","Traditional clan hall",""]]],
+ ["Suzhou","sz",[
+  ["garden","Humble Administrator's Garden",7,L("CNY 70 off-peak","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/"),"UNESCO garden, go at 07:30",L("Guide","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/")],
+  ["museum","Suzhou Museum (I.M. Pei)",7,"Free, reserve","Modern building next to the garden",""],
+  ["building","Panmen Scenic Area",5,"Free for hotel guests","Ruiguang Pagoda, water gate",""],
+  ["street","Pingjiang Road",5,"Free","Canal street at night",""],
+  ["garden","Lingering Garden",0,"Check Trip.com","Another UNESCO classical garden",""],
+  ["garden","Master of the Nets Garden",0,"Check Trip.com","Small, refined garden",""],
+  ["street","Shantang Street",0,"Free","Canal street, good at night",""],
+  ["temple","Tiger Hill",0,"Check Trip.com","Leaning pagoda on a hill",""]]],
+ ["Wuxi day trip","sz",[
+  ["temple","Lingshan Grand Buddha",6,L("CNY 210","https://www.chinaxiantour.com/jiangsu-travel-guide/lingshan-grand-buddha"),"Giant bronze Buddha, Brahma Palace",""],
+  ["street","Nianhua Bay",6,L("CNY 120","https://en.wuxi.gov.cn/2018-12/13/c_403296.htm"),"Tang and Song style streets",""],
+  ["nature","Yuantouzhu cherry blossoms",6,"Check at booking","Peak mid to late March",L("Wuxi gov","https://en.wuxi.gov.cn/2026-03/17/c_1168903.htm")]]],
+ ["Shanghai","sh",[
+  ["building","The Bund",7,"Free","1920s facades along the river",""],
+  ["view","Lujiazui skyline at blue hour",7,"Free","Best from the Bund promenade",""],
+  ["view","Huangpu River night cruise",7,"Trip.com","Both banks lit up",L("Combo","https://www.headout.com/shanghai-tower-tickets/shanghai-tower-observatory-huangpu-river-cruise-tickets-e-48587/?scrollTo=Highlights")],
+  ["garden","Yu Garden",8,"Ticketed","Ming-era garden, go early",""],
+  ["temple","City God Temple lanes",8,"Free","Snacks, Nanxiang buns",""],
+  ["building","Wukang Road and Wukang Mansion",8,"Free","Old villas, cafes",""],
+  ["street","Xintiandi",8,"Free","Shikumen lane houses, dining",""],
+  ["view","Shanghai Tower deck",8,L("CNY 180","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html"),"118th floor, about 546 m",L("Guide","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html")],
+  ["street","Nanjing Road East",9,"Free","Shopping street to People's Square",""],
+  ["temple","Jing'an Temple",9,"Ticketed","Golden temple among towers",""],
+  ["street","Tianzifang",0,"Free","Lane art shops, cafes",""],
+  ["view","Oriental Pearl Tower",0,"Check Trip.com","Retro TV tower, glass floor",""]]]
+];
+const acts=[
+ ["Shanghai","sh","Show","ERA Intersection of Time acrobatics","Acrobatics with modern staging; <a href=\"https://www.klook.com/destination/p60073225-shanghai-circus-world\">nightly 19:30, weekend matinees</a>","Day 8 evening","https://sg.trip.com/things-to-do/detail/99908308"],
+ ["Shanghai","sh","Cruise","Huangpu night cruise with buffet dinner","Dinner cruise past the Bund and Lujiazui","Day 7 evening","https://sg.trip.com/things-to-do/experiences/shanghai-local-tour-guides/"],
+ ["Shanghai","sh","Combo","Shanghai Tower + river cruise","One booking for the deck and a cruise","Day 8","https://www.headout.com/shanghai-tower-tickets/shanghai-tower-observatory-huangpu-river-cruise-tickets-e-48587/?scrollTo=Highlights"],
+ ["Shanghai","sh","Photo","Hanfu photoshoot at City God Temple","Costume, makeup and photographer","Day 8 morning","https://www.travelocity.ca/things-to-do/shanghai-hangzhou-traditional-hanfu-photo-shoot-experience.a51883472.activity-details"],
+ ["Shanghai","sh","Day trip","Zhujiajiao water town car charter","Half day by private car","Day 9 morning","https://www.klook.com/en-US/activity/28398-one-way-private-transfer-shanghai-zhujiajiao-scenic-area/"],
+ ["Hangzhou","hz","Show","Romance of the Song Dynasty","Big dance and acrobatic show at Songcheng; <a href=\"https://www.chinaservicesinfo.com/s/202505/19/WS682aca6e498eec7e1f736fc0/the-romance-of-the-song-dynasty.html\">about CNY 300</a>","Day 3 evening","https://www.klook.com/activity/38619-songcheng-hangzhou/"],
+ ["Hangzhou","hz","Photo","West Lake Hanfu photoshoot","3 hours, outfit, makeup and photographer","Day 2 afternoon","https://www.klook.com/en-GB/activity/137494-hangzhou-traditional-national-costume-4-hours-experience"],
+ ["Hangzhou","hz","Tea","Longjing tea plantation tour","3-hour guided tour through Meijiawu","Day 3","https://www.fourseasons.com/hangzhou/experiences/local-experiences/tea-plantation-tour/"],
+ ["Wuzhen","wz","Photo","Wuzhen Hanfu photography","Hanfu rental with optional photographer","Day 1 afternoon","https://ae.trip.com/things-to-do/detail/102388355"],
+ ["Suzhou","sz","Night tour","Master of the Nets Night Garden","Lantern-lit garden with live performances; <a href=\"https://citiesinsider.com/country/china/suzhou/traditional-arts/en\">about CNY 100, mid-March to mid-November</a>","Day 5 evening","https://www.wanderinchina.com/destinations/suzhou/master-of-the-nets-garden/"],
+ ["Suzhou","sz","Night tour","Humble Administrator's Garden night tour","Night scenes with Kunqu performance","Day 5 or 6 evening","https://sg.trip.com/things-to-do/detail/102525360"],
+ ["Suzhou","sz","Culture","Pingtan ballads in a teahouse","Suzhou storytelling music, <a href=\"https://citiesinsider.com/country/china/suzhou/cultural-performances/en\">about CNY 78 with tea</a>","Day 5 evening","https://citiesinsider.com/country/china/suzhou/cultural-performances/en"],
+ ["Wuxi","sz","Day tour","Private car: Lingshan + Nianhua Bay","Car and tickets from Suzhou","Day 6","https://uk.trip.com/things-to-do/detail/105879172/"]
+];
+const tiers=[
+ ["Wuzhen","wz",
+  ["Alila Wuzhen","https://www.expedia.com/es/Wuzhen-Scenic-Area-Hoteles.0-l660399138983895040-0.Guia-Viajes-Filter-Hoteles","Resort 0.4 mi from the scenic area",0],
+  ["Wuzhen Tong'an Inn","https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn","Inside Xizha, rated 9.4",1],
+  ["ZELIN Viewing Pavilion Boutique Hotel","https://ph.trip.com/hotels/tongxiang-xizha/hotels-c580m4204009","Boutique, by the Xizha area",0],
+  ["Wuzhen Homestay (Xizha official)","https://us.trip.com/hotels/tongxiang-hotels-list-580/","Inside Xizha, check in at the Visitor Center, rated 9.3",0]],
+ ["Hangzhou","hz",
+  ["Four Seasons West Lake","https://www.fourseasons.com/hangzhou/getting-here/","Lakeside garden resort",1],
+  ["Grand Hyatt Hangzhou","https://www.hyatt.com/grand-hyatt/en-US/hangz-grand-hyatt-hangzhou/reviews","Hubin lakefront, next to the mall",0],
+  ["Merchant Marco Edgelake Hotel","https://ca.trip.com/hotels/city/cn/hangzhou.html","Near West Lake, top 4-star pick",0],
+  ["Atour Hotel Hangzhou West Lake","https://ca.hotels.com/ho4045140064","5 min drive to West Lake, near Metro",0]],
+ ["Wangxian Valley","wx",
+  ["Wangxiangu Cliff Homestay","https://globaltripdiaries.com/?p=7016","Inside the gates, about CNY 3,000",0],
+  ["Xiansu","https://uk.trip.com/hotels/shangrao-hotel-detail-70861981/xiansu/review.html","Inside the gates, about CNY 700 to 2,000",1],
+  ["Yangxian Village","https://us.trip.com/hotels/shangrao-hotel-detail-125413634/wang-xian-gu-yang-xian-cun/","Inside the gates, night views",0],
+  ["Yunduan Light Luxury Mountain View","https://www.trip.com/t/QwLJ5MUpRO2","Outside the gate, opened 2024; day ticket is one entry only",0]],
+ ["Suzhou","sz",
+  ["Pan Pacific Suzhou","https://www.panpacific.com/en/hotels-and-resorts/pp-suzhou.html","Next to Panmen, free entry",1],
+  ["Scholars Boutique Pingjiangfu","https://us.trip.com/hotels/suzhou-hotels-list-14/","Near Pingjiang Road, cultural hotel",0],
+  ["voco Suzhou Guanqian Street","https://hotels.com/ho282169504","Old town, rated 8.8",0],
+  ["Atour S Hotel Guanqian Pingjiang Road","https://es.trip.com/hotels/suzhou-pingjiang-road-historic-block/hotels-c14m4191169/","0.4 km to Pingjiang Road, rated 9.5",0]],
+ ["Shanghai","sh",
+  ["The Peninsula Shanghai","https://www.peninsula.com/en/shanghai/special-offers/spa/pamper-yourself-with-facial-treatment","On the Bund",1],
+  ["Fairmont Peace Hotel","https://expedia.com/affiliate/1odNmot","Historic Bund landmark, rated 9.6",0],
+  ["Hyatt on the Bund","https://hotels.flytap.com/district/cn/shanghai/bund.en-gb.html?aid=304142","Riverside, reopened after renovation",0],
+  ["Atour X Hotel The Bund East Nanjing Road","https://www.booking.com/district/cn/shanghai/bund.html?aid=364761","Walk to the Bund",0]]
+];
+const books=[
+ ["Flights HO1566 and HO1565","Mar 21, Mar 29","Done, PNR NX2VFB","Booked","Booked"],
+ ["Hotels, 8 nights","Mar 21 to 29","Trip.com or hotel sites","Now, refundable","To book"],
+ ["China visa","Before travel","Manila visa center","Online, first half of January","To do"],
+ ["Train Tongxiang to Hangzhou East","Mar 22","Trip.com trains","About 2 weeks before","To book"],
+ ["Train Hangzhou East to Shangrao","Mar 24","Trip.com trains","About 2 weeks before","To book"],
+ ["Train Shangrao to Suzhou","Mar 25","Trip.com trains","About 2 weeks before","To book"],
+ ["Train Suzhou to Shanghai Hongqiao","Mar 27","Trip.com trains","1 week before","To book"],
+ ["Wuzhen 2-day combo","Mar 21 to 22","At hotel check-in","On arrival","On arrival"],
+ ["Lingyin Feilai Feng reservation","Mar 23","Trip.com or official mini-program","1 week before","To book"],
+ ["Wangxian Valley ticket","Mar 24","Trip.com","1 week before","To book"],
+ ["Lingshan and Nianhua Bay","Mar 26","Trip.com","1 week before","To book"],
+ ["Humble Administrator's Garden","Mar 27, 07:30","Trip.com, passport","As soon as slots open","To book"],
+ ["Suzhou Museum slot","Mar 27","Official reservation","As soon as slots open","To book"],
+ ["Huangpu night cruise","Mar 27","Trip.com","1 week before","To book"],
+ ["Shanghai Tower","Mar 28","Trip.com","1 week before","To book"],
+ ["Starred restaurants","Varies","Hotel concierge","2 to 4 weeks before","To book"]
+];
+
+const dishes=[
+ ["wz","Wuzhen",["Dingsheng cake","Shredded radish cake","Sanzhenzhai braised duck"]],
+ ["hz","Hangzhou",["West Lake fish in vinegar","Dongpo pork","Longjing shrimp","Beggar's chicken"]],
+ ["wx","Wangxian",["Yanpu Old Street snacks","Kudzu crisps"]],
+ ["sz","Suzhou and Wuxi",["Squirrel mandarin fish","Suzhou noodles","Wuxi spare ribs","Wuxi xiaolongbao"]],
+ ["sh","Shanghai",["Xiaolongbao","Shengjian bao","Hong shao rou","Crab roe noodles"]]
+];
+
+const R="https://rachelgouk.com/michelin-guide-shanghai-2026-starred-restaurants-bib-gourmands/";
+const H25="https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2025-hangzhou";
+const food=[
+ ["hz","Hangzhou","Jin Sha (Four Seasons)",L("1 star (2025)",H25),"Hangzhou cuisine in your hotel","Day 2 lunch"],
+ ["hz","Hangzhou","Ru Yuan",L("2 stars","https://laoujin.github.io/Atlas/research/2026-06-03-a-michelin-weekend-in-hangzhou/michelin-2-and-3-star-restaurants-in-hangzhou/"),"Hangzhou's top table","Splurge"],
+ ["hz","Hangzhou","Jie Xiang Lou",L("2 stars","https://www.ehangzhou.gov.cn/2026-04/13/c_297325.htm"),"Bamboo-forest setting","Splurge"],
+ ["hz","Hangzhou","Longjing Manor",L("1 star (2025)",H25),"Farm-to-table in the tea hills","Day 3"],
+ ["hz","Hangzhou",L("Lanxi Gourmet","https://guide.michelin.com/at/de/zhe-jiang/hangzhou_1027184/restaurant/lanxi-gourmet"),"Bib Gourmand","Zhejiang home cooking","Day 3 dinner"],
+ ["hz","Hangzhou","Wang Ri Shun Hao",L("Bib (2025)","https://hzdaily.hangzhou.com.cn/dskb/2025/05/15/article_detail_2_20250515C041.html"),"Popular dim sum","Breakfast"],
+ ["hz","Hangzhou","Lou Wai Lou, Zhiweiguan","Classic","West Lake fish, snacks","Day 2"],
+ ["sz","Suzhou",L("Tong De Xing","https://guide.michelin.com/en/jiang-su/suzhou_1031079/restaurant/tong-de-xing-jiayu-fang"),"Bib Gourmand","Famous Suzhou noodles","Day 7 lunch"],
+ ["sz","Suzhou",L("Songhelou","https://www.suzhou.gov.cn/szsenglish/szlzhcg/201911/d12084989c07494da39c6a2d64a4b3e2.shtml"),"Classic","270+ years, squirrel fish","Day 5 dinner"],
+ ["sz","Suzhou",L("Deyuelou","https://www.chinahighlights.com/suzhou/restaurants.htm"),"Classic","Historic Suzhou house","Alternative"],
+ ["sh","Shanghai","Lao Zheng Xing",L("1 star",R),"Old-school Shanghainese","Day 7 dinner"],
+ ["sh","Shanghai","Yi Long Court (Peninsula)",L("1 star",R),"Cantonese in your hotel","Any dinner"],
+ ["sh","Shanghai","Sheng Yong Xing",L("1 star",R),"Near the Bund","Dinner"],
+ ["sh","Shanghai","T'ang Court (Langham Xintiandi)",L("2 stars",R),"Top Cantonese","Day 8 lunch"],
+ ["sh","Shanghai","Taian Table",L("3 stars",R),"The region's only 3-star","Book far ahead"],
+ ["sh","Shanghai","Nanxiang Steamed Bun",L("Bib Gourmand",R),"Xiaolongbao by Yu Garden","Day 8 breakfast"],
+ ["sh","Shanghai","Da Hu Chun (Sichuan Lu)",L("Bib Gourmand",R),"Shengjian bao","Day 9 breakfast"],
+ ["sh","Shanghai","Lan Xin (Jinxian Lu)",L("Bib Gourmand",R),"Cheap classic Shanghainese","Any meal"],
+ ["sh","Shanghai","Yunhe Noodle, A Niang Mian",L("Bib Gourmand",R),"Noodle shops","Quick lunch"]
+];
+
+const more=[
+ ["Sanqingshan","Shangrao","UNESCO granite peaks, cliff walkways",L("From Shangrao Station","https://www.travelchinaguide.com/china-trains/shangrao-railway-station.htm"),"Add a Jiangxi night"],
+ ["Wuyuan villages","Shangrao area","Huizhou villages, March rapeseed flowers",L("Own station, about 3h from Shanghai","https://www.asiaodysseytravel.com/jiangxi/shanghai-to-shangrao.html"),"A Hangzhou night"],
+ ["Huangshan","Anhui","Classic peaks, sea of clouds","HSR then bus","Needs 2 days"],
+ ["Xixi Wetland","Hangzhou","Quiet boat rides","Didi","Hefang Street evening"],
+ ["Tongli or Zhouzhuang","Suzhou","Less polished water towns","Didi or bus","Lingshan on Day 6"],
+ ["Nanxun","Huzhou","Mansions and canals, fewer crowds",L("Bus from Shanghai, about 3.5h","https://www.travelchinaguide.com/cityguides/shanghai-to-hangzhou.htm"),"Wuzhen"],
+ ["Zhujiajiao","Shanghai","Easy half-day water town","Metro Line 17","Day 9 morning"],
+ ["Shanghai Disneyland","Shanghai","Full theme-park day",L("Airport Link stops there","https://regional.chinadaily.com.cn/shhongqiaocbd/2024-12/27/c_1060224.htm"),"Day 8"],
+ ["Qiandao Lake","Hangzhou","Island-dotted lake","About 2h","A Hangzhou day"],
+ ["Moganshan","Huzhou","Bamboo hills, retreats","About 1h from Hangzhou","A Hangzhou day"]
+];
+
+const $=id=>document.getElementById(id);
+$("dayCards").innerHTML=days.map(x=>`<a class="day" href="#days" data-day="${x.n}"><div class="top" style="background:${C[x.c]}"><b>Day ${x.n}</b><span>${x.d}</span></div><div class="body"><h4>${x.city}</h4><ul>${x.hi.map(h=>`<li>${h}</li>`).join("")}</ul><div class="sleep">Sleep: ${x.sleep}</div></div></a>`).join("");
+
+$("tickets").innerHTML=tickets.map(t=>`<article class="ticket"><div class="main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Juneyao Air ${t.fl}</b><span class="nw" style="color:var(--mute);font-size:14px">${t.d}</span></div>
+<div class="legs"><div><div class="code">${t.a[0]}</div><div class="time nw">${t.a[1]}</div></div><div class="plane"></div><div style="text-align:right"><div class="code">${t.b[0]}</div><div class="time nw">${t.b[1]}</div></div></div>
+<div class="kv"><div><span>From</span>${t.a[2]}</div><div><span>To</span>${t.b[2]}</div><div><span>Cabin</span>Economy ${t.cab}</div><div><span>Passenger</span>JOCSON/GABRIELIV</div><div><span>Passenger</span>KO/JEFFERSON</div><div><span>Bags each</span>5 kg hand, 23 kg checked</div></div></div>
+<div class="stub"><div><span>PNR</span><br><b>NX2VFB</b></div><div><span>Flight</span><br><b>${t.fl}</b></div></div></article>`).join("");
+
+$("hotelRows").innerHTML=hotels.map(h=>`<tr><td class="nw">${h[0]}</td><td>${h[1]}</td><td>${L("<b>"+h[2]+"</b>",h[3])}</td><td>${h[4]}</td><td class="nw">${h[5]}</td><td>${h[6]}</td></tr>`).join("");
+$("legRows").innerHTML=legs.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' class="nw"':''}>${c}</td>`).join("")}</tr>`).join("");
+$("legend").innerHTML=Object.values(T).map(t=>`<span style="color:${t[1]}"><svg class="ic"><use href="#i-${Object.keys(T).find(k=>T[k]===t)}"/></svg>${t[0]}</span>`).join("");
+$("sightRows").innerHTML=sights.map(g=>`<div class="cityh"><i style="background:${C[g[1]]}"></i>${g[0]}</div><div class="sights">${g[2].map(r=>`<div class="sight"><span class="badge" style="background:${T[r[0]][1]}" title="${T[r[0]][0]}"><svg class="ic"><use href="#i-${r[0]}"/></svg></span><div class="txt"><span class="dn">${r[2]?"Day "+r[2]:"Optional"} \u00b7 ${T[r[0]][0]}</span><b>${r[1]}</b><div>${r[3]}</div><div class="mu" style="margin:0">${r[4]}${r[5]?", "+r[5]:""}</div></div></div>`).join("")}</div>`).join("");
+$("acts").innerHTML=acts.map(a=>`<div class="act"><span class="tag" style="color:${C[a[1]]}">${a[0]} \u00b7 ${a[2]}</span><b>${a[3]}</b><div>${a[4]}</div><div class="mu" style="margin:0">Fits: ${a[5]}</div><div class="go"><a class="chip" href="${a[6]}">View and book</a></div></div>`).join("");
+$("tierRows").innerHTML=tiers.map(t=>`<tr><td><span class="pill" style="background:${C[t[1]]}">${t[0]}</span></td>${t.slice(2).map(h=>`<td>${L("<b>"+h[0]+"</b>",h[1])}${h[3]?'<span class="pk">Pick</span>':""}<span class="nt">${h[2]}</span></td>`).join("")}</tr>`).join("");
+let done={};try{done=JSON.parse(localStorage.getItem("csj-booked")||"{}")}catch(e){}
+const renderBooks=()=>{let n=0;$("bookRows").innerHTML=books.map((b,i)=>{const st=done[i]?"Booked":b[4];if(st=="Booked")n++;return `<tr><td><b>${b[0]}</b></td><td class="nw">${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td><button class="pill toggle" data-i="${i}" style="background:${st=="Booked"?"var(--hz)":st=="On arrival"?"var(--wz)":"var(--seal)"}">${st}</button></td></tr>`}).join("");$("progTxt").textContent=n+" of "+books.length+" booked";$("progBar").style.width=(n/books.length*100)+"%";};
+renderBooks();
+$("bookRows").addEventListener("click",e=>{const t=e.target.closest(".toggle");if(!t)return;const i=t.dataset.i;if(books[i][4]=="Booked")return;done[i]=!done[i];try{localStorage.setItem("csj-booked",JSON.stringify(done))}catch(err){}renderBooks();});
+$("dishCards").innerHTML=dishes.map(d=>`<div class="day"><div class="top" style="background:${C[d[0]]}"><b style="font-size:19px">${d[1]}</b></div><div class="body"><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+$("foodRows").innerHTML=food.map(r=>`<tr><td><span class="pill" style="background:${C[r[0]]}">${r[1]}</span></td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
+$("moreRows").innerHTML=more.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+
+$("schedule").innerHTML=days.map(x=>`<article class="dayblock" id="day${x.n}"><div class="dayhead" style="background:${C[x.c]}"><div><div class="num">Day ${x.n}, ${x.d}, ${x.city}</div><h3>${x.title}</h3></div><div class="meta" style="display:flex;align-items:center;gap:12px">Sleep: ${x.sleep}<svg class="ic" style="width:40px;height:40px;opacity:.85"><use href="#i-${{wz:"water",hz:"nature",wx:"view",sz:"garden",sh:"building",air:"view"}[x.c]}"/></svg></div></div>
+<ol class="sched">${x.rows.map(r=>`<li><div class="t">${r[0]}</div><div><div class="w">${r[1]}</div>${r[2]?`<div class="h">${r[2]}</div>`:""}</div></li>`).join("")}</ol>
+<div class="eat"><b>Eat:</b> ${x.eat}</div><div class="bookbox"><b>Book for this day</b><div class="chips">${x.book.map(b=>b[1]?`<a class="chip" href="${b[1]}">${b[0]}</a>`:`<span class="chip">${b[0]}</span>`).join("")}</div></div></article>`).join("");
+
+/* route picture */
+const stops=[
+ {k:"PVG",n:"Shanghai Pudong",s:"Land Mar 21",c:"#ff8a7e",ic:"plane"},
+ {k:"WZ",n:"Wuzhen",s:"1 night",c:"#8fb0f0",ic:"bridge"},
+ {k:"HZ",n:"Hangzhou",s:"2 nights",c:"#86cf98",ic:"pagoda"},
+ {k:"WX",n:"Wangxian Valley",s:"1 night",c:"#ff8a7e",ic:"cliff"},
+ {k:"SZ",n:"Suzhou + Wuxi",s:"2 nights",c:"#f29ab9",ic:"blossom"},
+ {k:"SH",n:"Shanghai",s:"2 nights",c:"#6fd0d9",ic:"tower"}
+];
+const s=$("routeSvg");
+const icon=(t,x,y,c)=>{
+ if(t=="plane")return `<path d="M${x-18} ${y+4} L${x+18} ${y-6} L${x+22} ${y-2} L${x-2} ${y+8} L${x-12} ${y+16} L${x-16} ${y+14} L${x-10} ${y+6} Z" fill="${c}"/>`;
+ if(t=="bridge")return `<path d="M${x-26} ${y+14} Q${x} ${y-16} ${x+26} ${y+14}" fill="none" stroke="${c}" stroke-width="5"/><rect x="${x-28}" y="${y+12}" width="56" height="5" rx="2" fill="${c}"/><path d="M${x-14} ${y+14} Q${x} ${y-2} ${x+14} ${y+14}" fill="rgba(255,255,255,.15)"/>`;
+ if(t=="pagoda")return [0,1,2,3].map(i=>`<path d="M${x-20+i*3} ${y+14-i*9} L${x+20-i*3} ${y+14-i*9} L${x+14-i*3} ${y+8-i*9} L${x-14+i*3} ${y+8-i*9} Z" fill="${c}"/>`).join("")+`<rect x="${x-1.5}" y="${y-30}" width="3" height="8" fill="${c}"/>`;
+ if(t=="cliff")return `<path d="M${x-26} ${y+16} L${x-18} ${y-22} L${x-6} ${y-14} L${x+2} ${y-28} L${x+14} ${y-12} L${x+26} ${y+16} Z" fill="${c}" opacity=".9"/><circle cx="${x-8}" cy="${y-2}" r="3" fill="#fff4b0"/><circle cx="${x+6}" cy="${y+4}" r="3" fill="#fff4b0"/><circle cx="${x}" cy="${y-14}" r="2.5" fill="#fff4b0"/>`;
+ if(t=="blossom")return [0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return `<circle cx="${x+Math.cos(r)*9}" cy="${y-6+Math.sin(r)*9}" r="8" fill="${c}"/>`}).join("")+`<circle cx="${x}" cy="${y-6}" r="5" fill="#fff4b0"/>`;
+ return `<rect x="${x-4}" y="${y-30}" width="8" height="46" rx="3" fill="${c}"/><circle cx="${x+16}" cy="${y-10}" r="6" fill="${c}"/><rect x="${x+14}" y="${y-30}" width="4" height="46" fill="${c}"/><rect x="${x-22}" y="${y-8}" width="10" height="24" fill="${c}" opacity=".7"/>`;
+};
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const narrow=W<600;
+ let pts;
+ if(!narrow){const m=70,step=(W-2*m)/(stops.length-1);pts=stops.map((p,i)=>({x:m+i*step,y:H*0.62}));}
+ else{const gap=(H-50)/(stops.length-1);pts=stops.map((p,i)=>({x:96,y:25+i*gap}));}
+ let d=`M${pts[0].x} ${pts[0].y}`;
+ for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];d+=narrow?` L${b.x} ${b.y}`:` C${a.x+40} ${a.y} ${b.x-40} ${b.y} ${b.x} ${b.y}`;}
+ let out=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="14" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+ pts.forEach((p,i)=>{const st=stops[i];
+  if(narrow){out+=`<g>${icon(st.ic,40,p.y+8,st.c)}<circle cx="${p.x}" cy="${p.y}" r="11" fill="#0e4d45" stroke="${st.c}" stroke-width="5"/><text x="${p.x+26}" y="${p.y-1}" fill="#fff" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">${st.n}</text><text x="${p.x+26}" y="${p.y+16}" fill="#bcdcd4" font-size="13" font-family="Plus Jakarta Sans,sans-serif">${st.s}</text></g>`;}
+  else{out+=`<g>${icon(st.ic,p.x,p.y-52,st.c)}<circle cx="${p.x}" cy="${p.y}" r="13" fill="#0e4d45" stroke="${st.c}" stroke-width="5"/><text x="${p.x}" y="${p.y+34}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">${st.n}</text><text x="${p.x}" y="${p.y+52}" text-anchor="middle" fill="#bcdcd4" font-size="13" font-family="Plus Jakarta Sans,sans-serif">${st.s}</text></g>`;}});
+ s.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const labelStacks=()=>document.querySelectorAll("table.stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""));});
+labelStacks();
+const _rb=renderBooks;
+$("bookRows").addEventListener("click",()=>setTimeout(labelStacks,0));
+/* app navigation */
+const tabs=["trip","days","explore","book","info"];
+const subs={trip:"Mar 21 to 30, 2027",days:"Day by day",explore:"Places, food and activities",book:"Hotels, transport, payments",info:"Visa and notes"};
+let curDay=1;
+const setDay=n=>{curDay=Math.min(9,Math.max(1,n));document.querySelectorAll("#schedule .dayblock").forEach(b=>b.classList.toggle("on",b.id=="day"+curDay));document.querySelectorAll(".dchip").forEach(c=>{const on=+c.dataset.n==curDay;c.setAttribute("aria-pressed",on);c.style.background=on?c.dataset.c:"";});const a=document.querySelector('.dchip[aria-pressed="true"]');if(a)a.scrollIntoView({inline:"center",block:"nearest"});};
+$("dChips").innerHTML=days.map(x=>`<button class="dchip" data-n="${x.n}" data-c="${C[x.c]}" aria-pressed="false">Day ${x.n}<small>${x.d.slice(4)}</small></button>`).join("");
+$("dChips").addEventListener("click",e=>{const c=e.target.closest(".dchip");if(c){setDay(+c.dataset.n);window.scrollTo(0,0);}});
+$("dPrev").onclick=()=>{setDay(curDay-1);window.scrollTo(0,0)};
+$("dNext").onclick=()=>{setDay(curDay+1);window.scrollTo(0,0)};
+const show=t=>{if(!tabs.includes(t))t="trip";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.dataset.tab==t));document.querySelectorAll(".tabbar button").forEach(b=>b.setAttribute("aria-current",b.dataset.go==t?"page":"false"));$("abSub").textContent=subs[t];window.scrollTo(0,0);};
+document.querySelector(".tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(location.hash!=="#"+b.dataset.go)location.hash=b.dataset.go;else show(b.dataset.go);});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-day]");if(d){e.preventDefault();setDay(+d.dataset.day);location.hash="days";show("days");}});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+/* jump to today's day during the trip */
+const start=new Date(2027,2,21),now=new Date(),diff=Math.floor((now-start)/864e5)+1;
+setDay(diff>=1&&diff<=9?diff:1);
+show(location.hash.slice(1)||"trip");
+}
+</script>
+</body>
+</html>
