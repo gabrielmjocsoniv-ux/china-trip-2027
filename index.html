@@ -377,7 +377,7 @@ footer a{color:#bff3e6}
 <section class="band view" id="food" data-tab="food"><div class="wrap">
  <div class="sec-head"><div class="sec-title"><span class="seal">食</span><h2>Food and restaurants</h2></div><p class="lead" style="margin:0">Stars from the <a href="https://www.michelin.com/en/publications/products-and-services/michelin-guide-shanghai-jiangsu-zhejiang">2026 Michelin Guide Shanghai, Jiangsu, Zhejiang</a> unless marked 2025.</p></div>
  <div class="days" id="dishCards" style="margin-bottom:22px"></div>
- <div class="scroll"><table class="stack"><thead><tr><th>City</th><th>Restaurant</th><th>Michelin</th><th>Why go</th><th>When</th></tr></thead><tbody id="foodRows"></tbody></table></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>City</th><th>Restaurant</th><th>Michelin</th><th>Why go</th><th>Must order</th><th>When</th></tr></thead><tbody id="foodRows"></tbody></table></div>
  <p class="lead" style="margin-top:14px">Book starred tables 2 to 4 weeks ahead via your hotel concierge. Search the Chinese name in Dianping or Amap for live queues and branches.</p>
 </div></section>
 
@@ -759,25 +759,25 @@ const dishes=[
 const R="https://rachelgouk.com/michelin-guide-shanghai-2026-starred-restaurants-bib-gourmands/";
 const H25="https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-2025-hangzhou";
 const food=[
- ["hz","Hangzhou","Jin Sha (Four Seasons)",L("1 star (2025)",H25),"Hangzhou cuisine in your hotel","Day 2 lunch"],
- ["hz","Hangzhou","Ru Yuan",L("2 stars","https://laoujin.github.io/Atlas/research/2026-06-03-a-michelin-weekend-in-hangzhou/michelin-2-and-3-star-restaurants-in-hangzhou/"),"Hangzhou's top table","Splurge"],
- ["hz","Hangzhou","Jie Xiang Lou",L("2 stars","https://www.ehangzhou.gov.cn/2026-04/13/c_297325.htm"),"Bamboo-forest setting","Splurge"],
- ["hz","Hangzhou","Longjing Manor",L("1 star (2025)",H25),"Farm-to-table in the tea hills","Day 3"],
- ["hz","Hangzhou",L("Lanxi Gourmet","https://guide.michelin.com/at/de/zhe-jiang/hangzhou_1027184/restaurant/lanxi-gourmet"),"Bib Gourmand","Zhejiang home cooking","Day 3 dinner"],
- ["hz","Hangzhou","Wang Ri Shun Hao",L("Bib (2025)","https://hzdaily.hangzhou.com.cn/dskb/2025/05/15/article_detail_2_20250515C041.html"),"Popular dim sum","Breakfast"],
- ["hz","Hangzhou","Lou Wai Lou, Zhiweiguan","Classic","West Lake fish, snacks","Day 2"],
- ["sz","Suzhou",L("Tong De Xing","https://guide.michelin.com/en/jiang-su/suzhou_1031079/restaurant/tong-de-xing-jiayu-fang"),"Bib Gourmand","Famous Suzhou noodles","Day 7 lunch"],
- ["sz","Suzhou",L("Songhelou","https://www.suzhou.gov.cn/szsenglish/szlzhcg/201911/d12084989c07494da39c6a2d64a4b3e2.shtml"),"Classic","270+ years, squirrel fish","Day 5 dinner"],
- ["sz","Suzhou",L("Deyuelou","https://www.chinahighlights.com/suzhou/restaurants.htm"),"Classic","Historic Suzhou house","Alternative"],
- ["sh","Shanghai","Lao Zheng Xing",L("1 star",R),"Old-school Shanghainese","Day 7 dinner"],
- ["sh","Shanghai","Yi Long Court (Peninsula)",L("1 star",R),"Cantonese in your hotel","Any dinner"],
- ["sh","Shanghai","Sheng Yong Xing",L("1 star",R),"Near the Bund","Dinner"],
- ["sh","Shanghai","T'ang Court (Langham Xintiandi)",L("2 stars",R),"Top Cantonese","Day 8 lunch"],
- ["sh","Shanghai","Taian Table",L("3 stars",R),"The region's only 3-star","Book far ahead"],
- ["sh","Shanghai","Nanxiang Steamed Bun",L("Bib Gourmand",R),"Xiaolongbao by Yu Garden","Day 8 breakfast"],
- ["sh","Shanghai","Da Hu Chun (Sichuan Lu)",L("Bib Gourmand",R),"Shengjian bao","Day 9 breakfast"],
- ["sh","Shanghai","Lan Xin (Jinxian Lu)",L("Bib Gourmand",R),"Cheap classic Shanghainese","Any meal"],
- ["sh","Shanghai","Yunhe Noodle, A Niang Mian",L("Bib Gourmand",R),"Noodle shops","Quick lunch"]
+ ["hz","Hangzhou","Jin Sha (Four Seasons)",L("1 star (2025)",H25),"Hangzhou cuisine in your hotel","Day 2 lunch","Braised pork belly with abalone, crispy salt-and-pepper chicken, Longjing tea crème brûlée"],
+ ["hz","Hangzhou","Ru Yuan",L("2 stars","https://laoujin.github.io/Atlas/research/2026-06-03-a-michelin-weekend-in-hangzhou/michelin-2-and-3-star-restaurants-in-hangzhou/"),"Hangzhou's top table","Splurge","Seasonal Zhejiang tasting menu: braised pork belly, Longjing shrimp, West Lake vinegar fish"],
+ ["hz","Hangzhou","Jie Xiang Lou",L("2 stars","https://www.ehangzhou.gov.cn/2026-04/13/c_297325.htm"),"Bamboo-forest setting","Splurge","Mrs Song's fish soup with baby yellow croaker; appetiser platter (beggar's purse, pork jowl with caviar)"],
+ ["hz","Hangzhou","Longjing Manor",L("1 star (2025)",H25),"Farm-to-table in the tea hills","Day 3","Double-boiled duck soup with cordyceps flower. Set menu arranged ahead, private rooms only"],
+ ["hz","Hangzhou",L("Lanxi Gourmet","https://guide.michelin.com/at/de/zhe-jiang/hangzhou_1027184/restaurant/lanxi-gourmet"),"Bib Gourmand","Zhejiang home cooking","Day 3 dinner","Pork and scallion stuffed egg pancakes, smoky sliced pork with white chillies"],
+ ["hz","Hangzhou","Wang Ri Shun Hao",L("Bib (2025)","https://hzdaily.hangzhou.com.cn/dskb/2025/05/15/article_detail_2_20250515C041.html"),"Popular dim sum","Breakfast","Hangzhou small eats; order several plates to share"],
+ ["hz","Hangzhou","Lou Wai Lou, Zhiweiguan","Classic","West Lake fish, snacks","Day 2","Lou Wai Lou: West Lake vinegar fish, Dongpo pork, Longjing shrimp. Zhiweiguan: xiaolongbao and snacks"],
+ ["sz","Suzhou",L("Tong De Xing","https://guide.michelin.com/en/jiang-su/suzhou_1031079/restaurant/tong-de-xing-jiayu-fang"),"Bib Gourmand","Famous Suzhou noodles","Day 7 lunch","Braised pork noodles in soy broth (Fengzhen pork noodles are May to Oct only)"],
+ ["sz","Suzhou",L("Songhelou","https://www.suzhou.gov.cn/szsenglish/szlzhcg/201911/d12084989c07494da39c6a2d64a4b3e2.shtml"),"Classic","270+ years, squirrel fish","Day 5 dinner","Squirrel-shaped mandarin fish (sweet and sour), stir-fried river shrimp"],
+ ["sz","Suzhou",L("Deyuelou","https://www.chinahighlights.com/suzhou/restaurants.htm"),"Classic","Historic Suzhou house","Alternative","Squirrel mandarin fish, Biluo tea-leaf shrimp, Deyue chicken"],
+ ["sh","Shanghai","Lao Zheng Xing",L("1 star",R),"Old-school Shanghainese","Day 7 dinner","Fried river shrimp, eight treasures in spicy sauce (not hot), braised sea cucumber"],
+ ["sh","Shanghai","Yi Long Court (Peninsula)",L("1 star",R),"Cantonese in your hotel","Any dinner","Grouper two ways, barbecued Kurobuta pork, king crab fried rice; dim sum at lunch"],
+ ["sh","Shanghai","Sheng Yong Xing",L("1 star",R),"Near the Bund","Dinner","Peking duck roasted over jujube wood, with Bund views"],
+ ["sh","Shanghai","T'ang Court (Langham Xintiandi)",L("2 stars",R),"Top Cantonese","Day 8 lunch","Steamed grouper dumpling in matsutake soup, lobster with three scallions, dim sum at lunch"],
+ ["sh","Shanghai","Taian Table",L("3 stars",R),"The region's only 3-star","Book far ahead","10 or 12 course counter menu, German technique with Asian flavours; changes every 6 to 8 weeks"],
+ ["sh","Shanghai","Nanxiang Steamed Bun",L("Bib Gourmand",R),"Xiaolongbao by Yu Garden","Day 8 breakfast","Crab-meat xiaolongbao"],
+ ["sh","Shanghai","Da Hu Chun (Sichuan Lu)",L("Bib Gourmand",R),"Shengjian bao","Day 9 breakfast","Shengjian bao (pan-fried pork buns with crisp bottoms)"],
+ ["sh","Shanghai","Lan Xin (Jinxian Lu)",L("Bib Gourmand",R),"Cheap classic Shanghainese","Any meal","Benbang (Shanghai home-style) classics, like red-braised pork"],
+ ["sh","Shanghai","Yunhe Noodle, A Niang Mian",L("Bib Gourmand",R),"Noodle shops","Quick lunch","Yunhe: noodles with crab meat and roe (cash only). A Niang: yellow croaker noodles"]
 ];
 
 const more=[
@@ -815,7 +815,7 @@ const renderBooks=()=>{let n=0;$("bookRows").innerHTML=books.map((b,i)=>{const s
 renderBooks();
 $("bookRows").addEventListener("click",e=>{const t=e.target.closest(".toggle");if(!t)return;const i=t.dataset.i;if(books[i][4]=="Booked")return;done[i]=!done[i];try{localStorage.setItem("csj-booked",JSON.stringify(done))}catch(err){}renderBooks();});
 $("dishCards").innerHTML=dishes.map(d=>`<div class="day"><div class="top" style="background:${C[d[0]]}"><b style="font-size:19px">${d[1]}</b></div><div class="body"><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
-$("foodRows").innerHTML=food.map(r=>`<tr><td><span class="pill" style="background:${C[r[0]]}">${r[1]}</span></td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
+$("foodRows").innerHTML=food.map(r=>`<tr><td><span class="pill" style="background:${C[r[0]]}">${r[1]}</span></td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td><b class="mo">${r[6]||""}</b></td><td>${r[5]}</td></tr>`).join("");
 
 $("schedule").innerHTML=days.map(x=>`<article class="dayblock" id="day${x.n}"><div class="dayhead" style="background:${C[x.c]}"><div><div class="num">Day ${x.n}, ${x.d}, ${x.city}</div><h3>${x.title}</h3></div><div class="meta" style="display:flex;align-items:center;gap:12px">Sleep: ${x.sleep}<svg class="ic" style="width:40px;height:40px;opacity:.85"><use href="#i-${{wz:"water",hz:"nature",wx:"view",sz:"garden",sh:"building",air:"view"}[x.c]}"/></svg></div></div>
 <ol class="sched">${x.rows.map(r=>`<li><div class="t">${r[0]}</div><div><div class="w">${r[1]}</div>${r[2]?`<div class="h">${r[2]}</div>`:""}</div></li>`).join("")}</ol>
