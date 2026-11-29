@@ -161,12 +161,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .ab-in span#abSub{font-size:12px;color:#bcdcd4}
 .seal.sm{width:30px;height:30px;font-size:15px;border-radius:6px}
 .hero{padding-top:18px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
 .tabbar button{appearance:none;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px/1.2 "Plus Jakarta Sans",sans-serif;min-height:48px;cursor:pointer;border-radius:12px}
 .tabbar button .ic{width:22px;height:22px}
 .tabbar button[aria-current=page]{color:var(--jade2);background:color-mix(in srgb,var(--jade2) 10%,transparent)}
 .tabbar button:focus-visible{outline:2px solid var(--jade2)}
-@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:560px;border:1px solid var(--line);border-radius:20px;padding:6px}}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:640px;border:1px solid var(--line);border-radius:20px;padding:6px}}
 .daynav{position:sticky;top:50px;z-index:6;display:flex;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:6px}
 .dchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-snap-type:x mandatory}
 .dchip{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 10px;font:700 12.5px/1.25 "Plus Jakarta Sans",sans-serif;text-align:center;min-width:64px;min-height:44px;cursor:pointer}
@@ -181,6 +181,18 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 12px}
 .prog i{display:block;height:100%;background:var(--hz)}
 @media print{.appbar,.tabbar,.daynav{display:none}.view{display:block!important}#schedule .dayblock{display:block!important}}
+.subh{margin:24px 0 10px;font-size:clamp(17px,2vw,20px)}
+.keybar{font-size:13.5px;color:var(--mute);margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tagin,.tagopt{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap}
+.tagin{background:var(--hz)}
+.tagopt{background:#7a8580}
+.dayg{margin-bottom:14px}
+.dayg .dh{font-weight:800;font-size:14px;margin:12px 0 8px;display:flex;align-items:center;gap:8px}
+.dayg .dh i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sight .desc{color:var(--ink);font-size:13px;line-height:1.45}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.wx .big{font:700 24px/1.2 "Noto Serif Display",serif;margin:4px 0}
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 /* visa steps */
 .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;font-size:14px}
 .steps>li{counter-increment:s;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
@@ -223,6 +235,8 @@ footer a{color:#bff3e6}
 <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11Z"/><path d="M9 20v-5h6v5"/></symbol>
 <symbol id="i-street" viewBox="0 0 24 24"><path d="M12 2v3M8 6h8"/><path d="M7.5 6q-1.5 6 0 11h9q1.5-5 0-11"/><path d="M8 17h8M12 17v4"/></symbol>
 <symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5Z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M5 21h14"/><path d="M15 3 9 11M19 4l-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></symbol>
 <symbol id="i-view" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V22M8 22h8M9 13h6M10 17h4"/></symbol>
 </svg>
 
@@ -330,26 +344,80 @@ footer a{color:#bff3e6}
 </div></section>
 
 <section class="band view" id="sights" data-tab="explore"><div class="wrap">
- <div class="sec-head"><div class="sec-title"><span class="seal">景</span><h2>Must-see places</h2></div><p class="lead" style="margin:0">Grouped by city. Guide links have photos and maps. "Optional" spots are near your route if you have time.</p></div>
+ <div class="sec-head"><div class="sec-title"><span class="seal">景</span><h2>Places</h2></div><p class="lead" style="margin:0">What you will see, and what you could add.</p></div>
+ <div class="keybar"><span class="tagin">In your route</span> already in the day-by-day plan <span class="tagopt" style="margin-left:12px">Optional</span> not in the plan, add if you have time</div>
  <div class="legend" id="legend"></div>
- <div id="sightRows"></div>
+ <h3 class="subh">1. In your route, day by day</h3>
+ <div id="inRoute"></div>
+ <h3 class="subh">2. Optional places nearby (same city, fits into a free slot)</h3>
+ <div class="sights" id="optNear"></div>
+ <h3 class="subh">3. Optional side trips (need extra time, would replace part of the plan)</h3>
+ <div class="sights" id="optFar"></div>
+ <h3 class="subh">4. Optional activities and experiences to book</h3>
+ <div class="acts" id="acts"></div>
 </div></section>
 
-<section class="band view alt" id="food" data-tab="explore"><div class="wrap">
+<section class="band view" id="food" data-tab="food"><div class="wrap">
  <div class="sec-head"><div class="sec-title"><span class="seal">食</span><h2>Food and restaurants</h2></div><p class="lead" style="margin:0">Stars from the <a href="https://www.michelin.com/en/publications/products-and-services/michelin-guide-shanghai-jiangsu-zhejiang">2026 Michelin Guide Shanghai, Jiangsu, Zhejiang</a> unless marked 2025.</p></div>
  <div class="days" id="dishCards" style="margin-bottom:22px"></div>
  <div class="scroll"><table class="stack"><thead><tr><th>City</th><th>Restaurant</th><th>Michelin</th><th>Why go</th><th>When</th></tr></thead><tbody id="foodRows"></tbody></table></div>
  <p class="lead" style="margin-top:14px">Book starred tables 2 to 4 weeks ahead via your hotel concierge. Search the Chinese name in Dianping or Amap for live queues and branches.</p>
 </div></section>
 
-<section class="band view" id="more" data-tab="explore"><div class="wrap">
- <div class="sec-head"><div class="sec-title"><span class="seal">游</span><h2>More options: activities and side trips</h2></div><p class="lead" style="margin:0">Not in the main plan. Add one where a day has room.</p></div>
- <h3 style="margin:0 0 10px">Activities and experiences to book</h3>
- <div class="acts" id="acts"></div>
- <h3 style="margin:22px 0 10px">Places and side trips</h3>
- <div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>Near</th><th>Why go</th><th>Getting there</th><th>Would replace</th></tr></thead><tbody id="moreRows"></tbody></table></div>
-</div></section>
 
+
+<section class="band view" id="prepare" data-tab="info"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">备</span><h2>Prepare and pack</h2></div><p class="lead" style="margin:0">Cool, damp spring weather. Pack light: hand carry is only 5 kg each.</p></div>
+ <h3 class="subh" style="margin-top:0">Weather in late March</h3>
+ <div class="wx">
+  <div class="card"><b>Shanghai</b><div class="big">8 to 15&deg;C</div><span class="mu" style="margin:0">About 13 rainy days in March, humid, feels colder. <a href="https://weather-and-climate.com/Shanghai-March-averages">Source</a></span></div>
+  <div class="card"><b>Hangzhou and Wuzhen</b><div class="big">8 to 17&deg;C</div><span class="mu" style="margin:0">About 16 rainy days in March; end of March averages about 10 to 18&deg;C. <a href="https://weather-and-climate.com/hangzhou-March-averages">Source</a></span></div>
+  <div class="card"><b>Wangxian Valley</b><div class="big">Colder at night</div><span class="mu" style="margin:0">Mountain gorge, damp; you are outside until 22:00. Bring your warmest layer.</span></div>
+ </div>
+ <div class="pack">
+  <div class="card"><h4>What to wear</h4><ul class="check">
+   <li>Light down or padded jacket for nights</li>
+   <li>Waterproof shell or windbreaker</li>
+   <li>2 to 3 long-sleeve tops or knits for layering</li>
+   <li>Jeans or trousers; no shorts needed</li>
+   <li>Comfortable walking shoes that handle rain (you will walk 15,000+ steps on some days)</li>
+   <li>Compact umbrella</li>
+   <li>Scarf; optional light gloves for Wangxian at night</li>
+   <li>Something nicer for a Michelin dinner or a Bund rooftop</li>
+   <li>Temples: shoulders covered, no hats inside halls</li></ul></div>
+  <div class="card"><h4>Documents and money</h4><ul class="check">
+   <li>Passport with China visa (Gab); Jeff's Singapore passport</li>
+   <li>Printed: flight booking, hotel confirmations, visa itinerary</li>
+   <li>Visa and Mastercard credit cards linked in Alipay</li>
+   <li>GCash fully verified, Global Pay on</li>
+   <li>Some CNY cash for small vendors</li>
+   <li>Travel insurance details</li>
+   <li>Photo of passport saved offline on your phone</li></ul></div>
+  <div class="card"><h4>Tech</h4><ul class="check">
+   <li>China eSIM that works with Google, Gmail and Viber</li>
+   <li>Power bank in hand carry, never in checked bags</li>
+   <li>Plugs: China uses <a href="https://us.trip.com/guide/info/china-plug.html">Type A, C and I at 220V</a>; PH 2-pin flat plugs fit, 3-pin plugs need a Type I adapter</li>
+   <li>Short extension or multi-USB charger for 2 people</li>
+   <li>Earphones for the long train rides</li></ul></div>
+  <div class="card"><h4>Health and small things</h4><ul class="check">
+   <li>Personal medicines plus basics: paracetamol, antihistamine, motion sickness, stomach meds</li>
+   <li>Pocket tissues and wet wipes; many public toilets have no tissue</li>
+   <li>Hand sanitizer</li>
+   <li>Lip balm and lotion; spring air can be dry on trains</li>
+   <li>Reusable water bottle; hotels give boiled water, tap water is not for drinking</li>
+   <li>Small day bag for train days</li></ul></div>
+ </div>
+ <h3 class="subh">Before you fly</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Do this</th></tr></thead><tbody>
+  <tr><td class="nw">Now to Dec</td><td>Book refundable hotels with Gab's name on every booking; confirm PVG terminals</td></tr>
+  <tr><td class="nw">Early to mid Jan</td><td>Submit the visa online, then walk in at the Manila visa center (see Visa below)</td></tr>
+  <tr><td class="nw">January</td><td>Install Alipay, WeChat, Didi, Trip.com, Amap; verify passport and link cards in Alipay</td></tr>
+  <tr><td class="nw">Early March</td><td>Book all trains; reserve starred restaurants; check Yuantouzhu night festival dates and Longjing picking start</td></tr>
+  <tr><td class="nw">1 week before</td><td>Book Lingyin slot, Wangxian ticket, Humble Administrator's Garden and Suzhou Museum slots, Shanghai Tower and cruise</td></tr>
+  <tr><td class="nw">2 to 3 days before</td><td>Buy and install the eSIM; download offline maps and translator; screenshot all bookings; tell your bank you are travelling</td></tr>
+  <tr><td class="nw">Night before</td><td>Pack the 5 kg hand carry; charge everything; online check-in for HO1566</td></tr>
+ </tbody></table></div>
+</div></section>
 <section class="band view alt" id="visa" data-tab="info"><div class="wrap">
  <div class="sec-head"><div class="sec-title"><span class="seal">签</span><h2>China visa for Philippine passports</h2></div><p class="lead" style="margin:0">Tourist (L) visa, applied in Manila.</p></div>
  <div class="callout"><b>When:</b> the Manila visa center <a href="https://bio.visaforchina.cn/MNL3_EN/qianzhengyewu">recommends applying about three months before travel</a> and submitting online <a href="https://visaforchina.cn/MNL3_EN/tanchuanggonggao/247214579984240640.html">at least 30 days before</a>. For a Mar 21 trip the window is late Dec 2026 to Feb 19, 2027. <b>Target: submit online in the first half of January 2027.</b></div>
@@ -401,9 +469,10 @@ footer a{color:#bff3e6}
 <nav class="tabbar" aria-label="App sections">
  <button data-go="trip"><svg class="ic"><use href="#i-view"/></svg><span>Trip</span></button>
  <button data-go="days"><svg class="ic"><use href="#i-street"/></svg><span>Days</span></button>
- <button data-go="explore"><svg class="ic"><use href="#i-temple"/></svg><span>Explore</span></button>
+ <button data-go="explore"><svg class="ic"><use href="#i-temple"/></svg><span>Places</span></button>
+ <button data-go="food"><svg class="ic"><use href="#i-food"/></svg><span>Food</span></button>
  <button data-go="book"><svg class="ic"><use href="#i-building"/></svg><span>Book</span></button>
- <button data-go="info"><svg class="ic"><use href="#i-museum"/></svg><span>Info</span></button>
+ <button data-go="info"><svg class="ic"><use href="#i-check"/></svg><span>Prep</span></button>
 </nav>
 <script>
 {
@@ -537,56 +606,64 @@ const legs=[
 
 const T={water:["Water town","#2b4a8b"],nature:["Nature","#3f7d4e"],temple:["Temple","#c8372d"],garden:["Garden","#b8466e"],building:["Heritage building","#0f6f78"],street:["Old street","#a85d12"],museum:["Museum","#6b4fa0"],view:["Viewpoint","#0e4d45"]};
 const TC="https://www.trip.com/";
-const sights=[
- ["Wuzhen","wz",[
-  ["water","Xizha (West Zone) at night",1,L("CNY 150; combo 190","https://citiesinsider.com/country/china/wuzhen/tourism-&-hospitality/en"),"Canals lit after 19:00",L("Guide","https://www.trip.com/guide/attraction/wuzhen.html")],
-  ["water","Dongzha (East Zone)",2,L("CNY 110","https://chinafortravelers.com/guides/wuzhen-ancient-town/"),"Quieter, lived-in lanes",""],
-  ["building","Zhaoming Academy",1,"In Xizha ticket","Old library and academy",""],
-  ["building","Wuzhen Post Office",1,"In Xizha ticket","Send a postcard home",""],
-  ["street","Blue-print dye workshop",1,"In Xizha ticket","Indigo fabric drying racks",""],
-  ["museum","Muxin Art Museum",0,"Check Trip.com","Near Xizha; modern art in a canal-side building",""]]],
- ["Hangzhou","hz",[
-  ["nature","West Lake and Su Causeway",2,"Free","Walk or bike the causeway",""],
-  ["nature","Bai Causeway and Broken Bridge",2,"Free","Classic evening stroll",""],
-  ["nature","Three Pools Mirroring the Moon",2,"Boat ticket","Island reached by lake boat",""],
-  ["view","Leifeng Pagoda",2,"Ticketed","Sunset over the lake",""],
-  ["temple","Lingyin Temple and Feilai Feng",3,"Scenic area free; halls ticketed","Real-name reservation",L("Guide","https://chinafortravelers.com/guides/lingyin-temple-hangzhou/")],
-  ["nature","Meijiawu and Longjing tea fields",3,"Free","Pre-Qingming picking season",L("Guide","https://www.trip.com/guide/attraction/longjing-tea.html")],
-  ["street","Hefang Street and Qinghefang",3,"Free","Old street, snacks, souvenirs",""],
-  ["museum","China National Tea Museum",0,"Check Trip.com","Near the Longjing tea hills",""],
-  ["nature","Nine Creeks in Misty Forest",0,"Free","Stream walk below the tea hills",""]]],
- ["Wangxian Valley","wx",[
-  ["nature","Cliff village and waterfalls",4,L("CNY 140, day and night","https://hellochinatrip.com/?p=50058"),"Houses stacked on the cliff",L("Guide","https://www.trip.com/guide/attraction/wangxian-valley.html")],
-  ["view","Night illumination",4,"Same ticket","The main event, 18:45 onward",""],
-  ["view","Glass walkway",4,"Same ticket","Included in the main ticket",""],
-  ["street","Yanpu Old Street",4,"Same ticket","Night market after dark",""],
-  ["building","Hu Family Ancestral Hall",4,"Same ticket","Traditional clan hall",""]]],
- ["Suzhou","sz",[
-  ["garden","Humble Administrator's Garden",7,L("CNY 70 off-peak","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/"),"UNESCO garden, go at 07:30",L("Guide","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/")],
-  ["museum","Suzhou Museum (I.M. Pei)",7,"Free, reserve","Modern building next to the garden",""],
-  ["building","Panmen Scenic Area",5,"Free for hotel guests","Ruiguang Pagoda, water gate",""],
-  ["street","Pingjiang Road",5,"Free","Canal street at night",""],
-  ["garden","Lingering Garden",0,"Check Trip.com","Another UNESCO classical garden",""],
-  ["garden","Master of the Nets Garden",0,"Check Trip.com","Small, refined garden",""],
-  ["street","Shantang Street",0,"Free","Canal street, good at night",""],
-  ["temple","Tiger Hill",0,"Check Trip.com","Leaning pagoda on a hill",""]]],
- ["Wuxi day trip","sz",[
-  ["temple","Lingshan Grand Buddha",6,L("CNY 210","https://www.chinaxiantour.com/jiangsu-travel-guide/lingshan-grand-buddha"),"Giant bronze Buddha, Brahma Palace",""],
-  ["street","Nianhua Bay",6,L("CNY 120","https://en.wuxi.gov.cn/2018-12/13/c_403296.htm"),"Tang and Song style streets",""],
-  ["nature","Yuantouzhu cherry blossoms",6,"Check at booking","Peak mid to late March",L("Wuxi gov","https://en.wuxi.gov.cn/2026-03/17/c_1168903.htm")]]],
- ["Shanghai","sh",[
-  ["building","The Bund",7,"Free","1920s facades along the river",""],
-  ["view","Lujiazui skyline at blue hour",7,"Free","Best from the Bund promenade",""],
-  ["view","Huangpu River night cruise",7,"Trip.com","Both banks lit up",L("Combo","https://www.headout.com/shanghai-tower-tickets/shanghai-tower-observatory-huangpu-river-cruise-tickets-e-48587/?scrollTo=Highlights")],
-  ["garden","Yu Garden",8,"Ticketed","Ming-era garden, go early",""],
-  ["temple","City God Temple lanes",8,"Free","Snacks, Nanxiang buns",""],
-  ["building","Wukang Road and Wukang Mansion",8,"Free","Old villas, cafes",""],
-  ["street","Xintiandi",8,"Free","Shikumen lane houses, dining",""],
-  ["view","Shanghai Tower deck",8,L("CNY 180","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html"),"118th floor, about 546 m",L("Guide","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html")],
-  ["street","Nanjing Road East",9,"Free","Shopping street to People's Square",""],
-  ["temple","Jing'an Temple",9,"Ticketed","Golden temple among towers",""],
-  ["street","Tianzifang",0,"Free","Lane art shops, cafes",""],
-  ["view","Oriental Pearl Tower",0,"Check Trip.com","Retro TV tower, glass floor",""]]]
+const inRoute=[
+ [1,"wz",[["water","Xizha (West Zone)","The bigger, restored half of Wuzhen: stone lanes, arched bridges and canal houses, lit up after dark.","CNY 150; combo 190","https://citiesinsider.com/country/china/wuzhen/tourism-&-hospitality/en"],
+  ["building","Zhaoming Academy","A rebuilt old academy and library with quiet courtyards, inside Xizha.","In Xizha ticket",""],
+  ["building","Wuzhen Post Office","Restored early-1900s post office; send a postcard home with a Wuzhen postmark.","In Xizha ticket",""],
+  ["street","Blue-print dye workshop","Indigo cloth workshop with long fabric banners drying in the yard, a top photo spot.","In Xizha ticket",""],
+  ["view","Night rowboat","A small wooden boat through the lit canals, the best way to see Wuzhen at night.","About CNY 180 per boat","https://nz.trip.com/moments/poi-wuzhen-dongzha-scenic-zone-100658"]]],
+ [2,"hz",[["water","Dongzha (East Zone)","The older, lived-in half of Wuzhen with Mao Dun's former home and a shadow-puppet theater.","CNY 110","https://chinafortravelers.com/guides/wuzhen-ancient-town/"],
+  ["nature","Su Causeway, West Lake","A long willow-lined causeway across West Lake, best walked or cycled.","Free",""],
+  ["nature","Three Pools Mirroring the Moon","Small island reached by lake boat; its stone lanterns are on the back of the 1-yuan note.","Boat ticket",""],
+  ["view","Leifeng Pagoda","Rebuilt pagoda tied to the Legend of the White Snake, with a lake view at sunset.","Ticketed",""],
+  ["nature","Bai Causeway and Broken Bridge","West Lake's other causeway, ending at the famous Broken Bridge; classic evening walk.","Free",""]]],
+ [3,"hz",[["temple","Lingyin Temple and Feilai Feng","One of China's best-known Buddhist temples, facing a cliff carved with hundreds of Buddhas.","Scenic area free with reservation; halls ticketed","https://chinafortravelers.com/guides/lingyin-temple-hangzhou/"],
+  ["nature","Meijiawu and Longjing tea fields","Terraced hills where Dragon Well green tea is picked and wok-roasted by hand in spring.","Free","https://www.trip.com/guide/attraction/longjing-tea.html"],
+  ["street","Hefang Street and Qinghefang","Restored old street with snacks, teahouses and traditional pharmacies.","Free",""]]],
+ [4,"wx",[["nature","Wangxian cliff village and waterfalls","Wooden houses stacked up the walls of a narrow gorge, with waterfalls running through.","CNY 140 day and night","https://hellochinatrip.com/?p=50058"],
+  ["view","Valley night illumination","After dark the whole gorge glows gold; the main reason people come.","Same ticket",""],
+  ["view","Glass walkway","Glass-floored walkway over the gorge with views of the cliff houses.","Same ticket",""],
+  ["street","Yanpu Old Street","Lane of snack stalls and crafts that turns into a night market.","Same ticket",""],
+  ["building","Hu Family Ancestral Hall","Traditional carved-wood clan hall in the valley.","Same ticket",""]]],
+ [5,"sz",[["building","Panmen Scenic Area","Rare surviving land-and-water city gate, with Ruiguang Pagoda and Wumen Bridge.","Free for Pan Pacific guests",""],
+  ["street","Pingjiang Road","Canal-side lane in the old town with teahouses and small shops; lovely at night.","Free",""]]],
+ [6,"sz",[["temple","Lingshan Grand Buddha","Giant bronze Buddha on a hillside, the gilded Brahma Palace and the Nine Dragons fountain show.","CNY 210","https://www.chinaxiantour.com/jiangsu-travel-guide/lingshan-grand-buddha"],
+  ["street","Nianhua Bay","Zen-style town of Tang and Song buildings at the foot of Lingshan; good lunch stop.","CNY 120","https://en.wuxi.gov.cn/2018-12/13/c_403296.htm"],
+  ["nature","Yuantouzhu cherry blossoms","Peninsula on Taihu Lake with thousands of cherry trees; peak bloom mid to late March.","Check at booking","https://en.wuxi.gov.cn/2026-03/17/c_1168903.htm"]]],
+ [7,"sh",[["garden","Humble Administrator's Garden","Suzhou's largest classical garden, built around a big pond; UNESCO-listed.","CNY 70 off-peak","https://www.wanderinchina.com/en/destinations/suzhou/humble-administrators-garden/"],
+  ["museum","Suzhou Museum","I.M. Pei's modern take on a Suzhou garden, next door to the Humble Administrator's Garden.","Free, reserve",""],
+  ["building","The Bund","Riverside row of 1920s and 1930s banks and hotels facing the Pudong skyline.","Free",""],
+  ["view","Huangpu night cruise","River cruise between the lit Bund and Lujiazui towers.","Book on Trip.com","https://sg.trip.com/things-to-do/experiences/shanghai-local-tour-guides/"]]],
+ [8,"sh",[["garden","Yu Garden","Ming-era garden with rockeries and pavilions in the old town; go early.","Ticketed",""],
+  ["temple","City God Temple lanes","Busy old-town lanes around a temple, famous for snacks and Nanxiang buns.","Free",""],
+  ["street","Xintiandi","Restored shikumen lane houses turned into cafes and restaurants.","Free",""],
+  ["building","Wukang Road and Wukang Mansion","Leafy former French Concession street with old villas and the wedge-shaped Wukang Mansion.","Free",""],
+  ["view","Shanghai Tower deck","China's tallest building; the 118th-floor deck is about 546 m up.","CNY 180","https://us.trip.com/guide/attraction/shanghai-tower-tickets.html"]]],
+ [9,"sh",[["street","Nanjing Road East","Pedestrian shopping street from the Bund to People's Square.","Free",""],
+  ["temple","Jing'an Temple","Golden-roofed temple surrounded by modern towers.","Ticketed",""]]]
+];
+const optNear=[
+ ["museum","Muxin Art Museum","Wuzhen","Modern art museum in a striking canal-side building near Xizha.","Day 1 afternoon",""],
+ ["museum","China National Tea Museum","Hangzhou","Museum of Chinese tea history set among the Longjing tea hills.","Day 3 after Meijiawu",""],
+ ["nature","Nine Creeks in Misty Forest","Hangzhou","Shady stream walk below the tea hills, cooler and quieter than West Lake.","Day 3 afternoon",""],
+ ["nature","Xixi Wetland","Hangzhou","Wetland park with boat rides through reeds and old villages.","Day 3 instead of Hefang Street",""],
+ ["garden","Master of the Nets Night Garden","Suzhou","Small classical garden with live music in its pavilions at night, mid-March to mid-November.","Day 5 evening","https://www.wanderinchina.com/destinations/suzhou/master-of-the-nets-garden/"],
+ ["garden","Lingering Garden","Suzhou","Another UNESCO garden, known for its long corridors and rock formations.","Day 7 instead of the museum",""],
+ ["street","Shantang Street","Suzhou","Canal street with lanterns and snack stalls, good at night.","Day 5 evening",""],
+ ["temple","Tiger Hill","Suzhou","Hill with Suzhou's leaning brick pagoda.","Day 7 morning, if you skip the museum",""],
+ ["street","Tianzifang","Shanghai","Maze of old lane houses with art shops and cafes.","Day 8 afternoon",""],
+ ["view","Oriental Pearl Tower","Shanghai","Retro TV tower with a glass-floor deck.","Day 8, instead of Shanghai Tower",""],
+ ["water","Zhujiajiao water town","Shanghai","Easy water town on Metro Line 17.","Day 9 morning","https://www.klook.com/en-US/activity/28398-one-way-private-transfer-shanghai-zhujiajiao-scenic-area/"]
+];
+const optFar=[
+ ["nature","Sanqingshan (Mount Sanqing)","Near Shangrao","UNESCO granite peaks with cliff walkways.","Add a night in Jiangxi after Day 4","https://www.travelchinaguide.com/china-trains/shangrao-railway-station.htm"],
+ ["water","Wuyuan villages","Shangrao area","Huizhou-style villages; March is rapeseed flower season.","Replaces a Hangzhou day","https://www.asiaodysseytravel.com/jiangxi/shanghai-to-shangrao.html"],
+ ["nature","Huangshan (Yellow Mountain)","Anhui","Classic Chinese peaks and sea of clouds.","Needs 2 days",""],
+ ["water","Tongli or Zhouzhuang","Near Suzhou","Less polished water towns than Wuzhen.","Replaces Lingshan on Day 6",""],
+ ["water","Nanxun","Huzhou","Old mansions and canals, fewer crowds.","Replaces Wuzhen","https://www.travelchinaguide.com/cityguides/shanghai-to-hangzhou.htm"],
+ ["nature","Qiandao Lake","Hangzhou area","Big lake dotted with islands.","Replaces a Hangzhou day",""],
+ ["nature","Moganshan","Huzhou","Bamboo hills and boutique retreats.","Replaces a Hangzhou day",""],
+ ["view","Shanghai Disneyland","Shanghai","Full theme-park day.","Replaces Day 8","https://regional.chinadaily.com.cn/shhongqiaocbd/2024-12/27/c_1060224.htm"]
 ];
 const acts=[
  ["Shanghai","sh","Show","ERA Intersection of Time acrobatics","Acrobatics with modern staging; <a href=\"https://www.klook.com/destination/p60073225-shanghai-circus-world\">nightly 19:30, weekend matinees</a>","Day 8 evening","https://sg.trip.com/things-to-do/detail/99908308"],
@@ -704,9 +781,12 @@ $("tickets").innerHTML=tickets.map(t=>`<article class="ticket"><div class="main"
 
 $("hotelRows").innerHTML=hotels.map(h=>`<tr><td class="nw">${h[0]}</td><td>${h[1]}</td><td>${L("<b>"+h[2]+"</b>",h[3])}</td><td>${h[4]}</td><td class="nw">${h[5]}</td><td>${h[6]}</td></tr>`).join("");
 $("legRows").innerHTML=legs.map(r=>`<tr>${r.map((c,i)=>`<td${i==0?' class="nw"':''}>${c}</td>`).join("")}</tr>`).join("");
-$("legend").innerHTML=Object.values(T).map(t=>`<span style="color:${t[1]}"><svg class="ic"><use href="#i-${Object.keys(T).find(k=>T[k]===t)}"/></svg>${t[0]}</span>`).join("");
-$("sightRows").innerHTML=sights.map(g=>`<div class="cityh"><i style="background:${C[g[1]]}"></i>${g[0]}</div><div class="sights">${g[2].map(r=>`<div class="sight"><span class="badge" style="background:${T[r[0]][1]}" title="${T[r[0]][0]}"><svg class="ic"><use href="#i-${r[0]}"/></svg></span><div class="txt"><span class="dn">${r[2]?"Day "+r[2]:"Optional"} \u00b7 ${T[r[0]][0]}</span><b>${r[1]}</b><div>${r[3]}</div><div class="mu" style="margin:0">${r[4]}${r[5]?", "+r[5]:""}</div></div></div>`).join("")}</div>`).join("");
-$("acts").innerHTML=acts.map(a=>`<div class="act"><span class="tag" style="color:${C[a[1]]}">${a[0]} \u00b7 ${a[2]}</span><b>${a[3]}</b><div>${a[4]}</div><div class="mu" style="margin:0">Fits: ${a[5]}</div><div class="go"><a class="chip" href="${a[6]}">View and book</a></div></div>`).join("");
+$("legend").innerHTML=Object.keys(T).map(k=>`<span style="color:${T[k][1]}"><svg class="ic"><use href="#i-${k}"/></svg>${T[k][0]}</span>`).join("");
+const card=(ty,name,desc,meta,link,tag)=>`<div class="sight"><span class="badge" style="background:${T[ty][1]}" title="${T[ty][0]}"><svg class="ic"><use href="#i-${ty}"/></svg></span><div class="txt"><span class="dn">${tag} · ${T[ty][0]}</span><b>${name}</b><div class="desc">${desc}</div><div class="mu" style="margin:0">${meta}${link?` · <a href="${link}">Details</a>`:""}</div></div></div>`;
+$("inRoute").innerHTML=inRoute.map(g=>{const d=days[g[0]-1];return `<div class="dayg"><div class="dh"><i style="background:${C[g[1]]}"></i>Day ${g[0]}, ${d.d}, ${d.city} <span class="tagin">In your route</span></div><div class="sights">${g[2].map(r=>card(r[0],r[1],r[2],r[3],r[4],"Day "+g[0])).join("")}</div></div>`}).join("");
+$("optNear").innerHTML=optNear.map(r=>card(r[0],r[1],r[3],"Where: "+r[2]+". Fits: "+r[4],r[5],'<span class="tagopt">Optional</span>')).join("");
+$("optFar").innerHTML=optFar.map(r=>card(r[0],r[1],r[3],"Where: "+r[2]+". "+r[4],r[5],'<span class="tagopt">Optional</span>')).join("");
+$("acts").innerHTML=acts.map(a=>`<div class="act"><span class="tag" style="color:${C[a[1]]}"><span class="tagopt">Optional</span> ${a[0]} \u00b7 ${a[2]}</span><b>${a[3]}</b><div>${a[4]}</div><div class="mu" style="margin:0">Fits: ${a[5]}</div><div class="go"><a class="chip" href="${a[6]}">View and book</a></div></div>`).join("");
 $("tierRows").innerHTML=tiers.map(t=>`<tr><td><span class="pill" style="background:${C[t[1]]}">${t[0]}</span></td>${t.slice(2).map(h=>`<td>${L("<b>"+h[0]+"</b>",h[1])}${h[3]?'<span class="pk">Pick</span>':""}<span class="nt">${h[2]}</span></td>`).join("")}</tr>`).join("");
 let done={};try{done=JSON.parse(localStorage.getItem("csj-booked")||"{}")}catch(e){}
 const renderBooks=()=>{let n=0;$("bookRows").innerHTML=books.map((b,i)=>{const st=done[i]?"Booked":b[4];if(st=="Booked")n++;return `<tr><td><b>${b[0]}</b></td><td class="nw">${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td><td><button class="pill toggle" data-i="${i}" style="background:${st=="Booked"?"var(--hz)":st=="On arrival"?"var(--wz)":"var(--seal)"}">${st}</button></td></tr>`}).join("");$("progTxt").textContent=n+" of "+books.length+" booked";$("progBar").style.width=(n/books.length*100)+"%";};
@@ -714,7 +794,6 @@ renderBooks();
 $("bookRows").addEventListener("click",e=>{const t=e.target.closest(".toggle");if(!t)return;const i=t.dataset.i;if(books[i][4]=="Booked")return;done[i]=!done[i];try{localStorage.setItem("csj-booked",JSON.stringify(done))}catch(err){}renderBooks();});
 $("dishCards").innerHTML=dishes.map(d=>`<div class="day"><div class="top" style="background:${C[d[0]]}"><b style="font-size:19px">${d[1]}</b></div><div class="body"><ul>${d[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
 $("foodRows").innerHTML=food.map(r=>`<tr><td><span class="pill" style="background:${C[r[0]]}">${r[1]}</span></td><td><b>${r[2]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
-$("moreRows").innerHTML=more.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
 
 $("schedule").innerHTML=days.map(x=>`<article class="dayblock" id="day${x.n}"><div class="dayhead" style="background:${C[x.c]}"><div><div class="num">Day ${x.n}, ${x.d}, ${x.city}</div><h3>${x.title}</h3></div><div class="meta" style="display:flex;align-items:center;gap:12px">Sleep: ${x.sleep}<svg class="ic" style="width:40px;height:40px;opacity:.85"><use href="#i-${{wz:"water",hz:"nature",wx:"view",sz:"garden",sh:"building",air:"view"}[x.c]}"/></svg></div></div>
 <ol class="sched">${x.rows.map(r=>`<li><div class="t">${r[0]}</div><div><div class="w">${r[1]}</div>${r[2]?`<div class="h">${r[2]}</div>`:""}</div></li>`).join("")}</ol>
@@ -759,8 +838,8 @@ labelStacks();
 const _rb=renderBooks;
 $("bookRows").addEventListener("click",()=>setTimeout(labelStacks,0));
 /* app navigation */
-const tabs=["trip","days","explore","book","info"];
-const subs={trip:"Mar 21 to 30, 2027",days:"Day by day",explore:"Places, food and activities",book:"Hotels, transport, payments",info:"Visa and notes"};
+const tabs=["trip","days","explore","food","book","info"];
+const subs={trip:"Mar 21 to 30, 2027",days:"Day by day",explore:"In your route and optional places",food:"What and where to eat",book:"Transport, payments, tickets",info:"Pack, prepare, visa, notes"};
 let curDay=1;
 const setDay=n=>{curDay=Math.min(9,Math.max(1,n));document.querySelectorAll("#schedule .dayblock").forEach(b=>b.classList.toggle("on",b.id=="day"+curDay));document.querySelectorAll(".dchip").forEach(c=>{const on=+c.dataset.n==curDay;c.setAttribute("aria-pressed",on);c.style.background=on?c.dataset.c:"";});const a=document.querySelector('.dchip[aria-pressed="true"]');if(a)a.scrollIntoView({inline:"center",block:"nearest"});};
 $("dChips").innerHTML=days.map(x=>`<button class="dchip" data-n="${x.n}" data-c="${C[x.c]}" aria-pressed="false">Day ${x.n}<small>${x.d.slice(4)}</small></button>`).join("");
