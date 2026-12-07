@@ -308,7 +308,14 @@ footer a{color:#bff3e6}
  
  <h3 style="margin:22px 0 6px">Hotel options by budget</h3>
  <p class="lead" style="margin:0 0 12px">All well-reviewed and well located. The picks are good-value, well-reviewed hotels in the best locations; the high and mid-high columns are there if you want to upgrade. If you switch, update the visa itinerary too.</p>
- <div class="scroll"><table class="stack tiers"><thead><tr><th>City</th><th>High</th><th>Mid-high</th><th>Mid</th><th>Lower-mid</th></tr></thead><tbody id="tierRows"></tbody></table></div>
+ <div class="scroll"><table class="stack tiers"><thead><tr><th>City</th><th>High</th><th>Mid-high</th><th>Mid</th><th>Lower-mid</th><th>Budget</th></tr></thead><tbody id="tierRows"></tbody></table></div>
+ <h3 style="margin:22px 0 6px">Suzhou stays with a washing machine</h3>
+ <p class="lead" style="margin:0 0 12px">Suzhou is the midpoint of the trip, so it is the best place to do laundry. These have a washer in the room.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Stay</th><th>Type</th><th>Location</th><th>Laundry</th></tr></thead><tbody>
+  <tr><td><a href="https://www.trip.com/hotels/suzhou-hotel-detail-118755646/suzhou-shantang-street-huamao-gusuli-service-apartment/"><b>Huamao Gusuli Service Apartment</b></a></td><td>Serviced apartment, fridge, dishwasher</td><td>258 Jinmen Road, near Shantang Street and the Lingering Garden</td><td>Washer-dryer in the room, detergent provided</td></tr>
+  <tr><td><a href="https://us.trip.com/hotels/suzhou-hotel-detail-109882404/xingle-hotel/"><b>Xingle Hotel</b></a></td><td>Budget hotel, rated 9.7, from about US$25</td><td>318 Fenghuang Street, between Guanqian and Pingjiang Road</td><td>Washer-dryer in the room</td></tr>
+  <tr><td><a href="https://us.trip.com/hotels/suzhou-hotel-detail-429973/somerset-emerald-city/"><b>Somerset Emerald City (Ascott)</b></a></td><td>Branded serviced apartment, kitchen</td><td>New District, about 15 to 20 min by Didi to the old town</td><td>Washer with dryer in the apartment</td></tr>
+ </tbody></table></div>
 </div></section>
 
 <section class="band view alt" id="around" data-tab="book"><div class="wrap">
@@ -744,22 +751,26 @@ const tiers=[
   ["Alila Wuzhen","https://www.expedia.com/es/Wuzhen-Scenic-Area-Hoteles.0-l660399138983895040-0.Guia-Viajes-Filter-Hoteles","Resort 0.4 mi from the scenic area",0],
   ["Wuzhen Tong'an Inn","https://nz.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn","Inside Xizha, rated 9.4",1],
   ["ZELIN Viewing Pavilion Boutique Hotel","https://ph.trip.com/hotels/tongxiang-xizha/hotels-c580m4204009","Boutique, by the Xizha area",0],
-  ["Wuzhen Homestay (Xizha official)","https://us.trip.com/hotels/tongxiang-hotels-list-580/","Inside Xizha, check in at the Visitor Center, rated 9.3",0]],
+  ["Wuzhen Homestay (Xizha official)","https://us.trip.com/hotels/tongxiang-hotels-list-580/","Inside Xizha, check in at the Visitor Center, rated 9.3",0],
+  ["Hanxiangju Homestay (Xizha)","https://be.hotels.com/ho3617410304/","1 min walk to Xizha, 10 rooms, simple",0]],
  ["Hangzhou","hz",
   ["Four Seasons West Lake","https://www.fourseasons.com/hangzhou/getting-here/","Lakeside garden resort, from about EUR 506",0],
   ["Grand Hyatt Hangzhou","https://www.trip.com/hotels/hangzhou-hotel-detail-369769/grand-hyatt-hangzhou/","Hubin lakefront, 4 min to metro, from about US$211",0],
   ["Merchant Marco Edgelake Hotel","https://ca.trip.com/hotels/city/cn/hangzhou.html","Near West Lake, top 4-star pick",0],
-  ["Zety Hotel Hubin (opened 2025)","https://www.trip.com/hotels/hangzhou-hotel-detail-126936448/zhen-ting-jiu-dian/","260 m to Longxiangqiao metro, rated 9.6/10, from about US$66",1]],
+  ["Zety Hotel Hubin (opened 2025)","https://www.trip.com/hotels/hangzhou-hotel-detail-126936448/zhen-ting-jiu-dian/","260 m to Longxiangqiao metro, rated 9.6/10, from about US$66",1],
+  ["Zheda Yuanzheng Lanshe (Hefang Street)","https://www.trip.com/hotels/hangzhou-hotel-detail-36476178/chichi-art-hotel/","Near Hefang Street, rated 9.6, from about US$32",0]],
  ["Suzhou","sz",
   ["Pan Pacific Suzhou","https://www.panpacific.com/en/hotels-and-resorts/pp-suzhou.html","Next to Panmen, free entry",1],
   ["Scholars Boutique Pingjiangfu","https://us.trip.com/hotels/suzhou-hotels-list-14/","Near Pingjiang Road, cultural hotel",0],
   ["voco Suzhou Guanqian Street","https://hotels.com/ho282169504","Old town, rated 8.8",0],
-  ["Atour S Hotel Guanqian Pingjiang Road","https://es.trip.com/hotels/suzhou-pingjiang-road-historic-block/hotels-c14m4191169/","0.4 km to Pingjiang Road, rated 9.5",0]],
+  ["Atour S Hotel Guanqian Pingjiang Road","https://es.trip.com/hotels/suzhou-pingjiang-road-historic-block/hotels-c14m4191169/","0.4 km to Pingjiang Road, rated 9.5",0],
+  ["Xingle Hotel Guanqian Pingjiang","https://us.trip.com/hotels/suzhou-hotel-detail-109882404/xingle-hotel/","Old town, rated 9.7, washer-dryer in room, from about US$25",0]],
  ["Shanghai","sh",
   ["The Peninsula Shanghai","https://www.peninsula.com/en/shanghai/special-offers/spa/pamper-yourself-with-facial-treatment","On the Bund, from about US$449",0],
   ["Fairmont Peace Hotel","https://expedia.com/affiliate/1odNmot","Historic Bund landmark, rated 9.6",0],
   ["Hyatt on the Bund","https://hotels.flytap.com/district/cn/shanghai/bund.en-gb.html?aid=304142","Riverside, reopened after renovation",0],
-  ["Atour Hotel Nanjing East Road, on the Bund","https://www.trip.com/hotels/shanghai-hotel-detail-444194/atour-hotel-nanjing-east-road-shanghai-on-the-bund/","10 min walk to the Bund, rated 9.5/10, from about US$108 to 140",1]]
+  ["Atour Hotel Nanjing East Road, on the Bund","https://www.trip.com/hotels/shanghai-hotel-detail-444194/atour-hotel-nanjing-east-road-shanghai-on-the-bund/","10 min walk to the Bund, rated 9.5/10, from about US$108 to 140",1],
+  ["JI Hotel Bund Shandong Middle Road","https://us.trip.com/hotels/shanghai-hotel-detail-1480662/ji-hotel/","300 Shandong Middle Road, near Nanjing East Road, rated 9.2, from about US$21",0]]
 ];
 const books=[
  ["Flights HO1566 and HO1565","Mar 21, Mar 29","Done, PNR NX2VFB","Booked","Booked"],
@@ -923,6 +934,8 @@ const start=new Date(2027,2,21),now=new Date(),diff=Math.floor((now-start)/864e5
 setDay(diff>=1&&diff<=9?diff:1);
 show(location.hash.slice(1)||"trip");
 }
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(a){a.target="_blank";a.rel="noopener"}},true);
 </script>
 </body>
 </html>
