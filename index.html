@@ -169,12 +169,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .ab-in span#abSub{font-size:12px;color:#bcdcd4}
 .seal.sm{width:30px;height:30px;font-size:15px;border-radius:6px}
 .hero{padding-top:18px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-.tabbar button{appearance:none;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 11.5px/1.2 "Plus Jakarta Sans",sans-serif;min-height:48px;cursor:pointer;border-radius:12px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabbar button{appearance:none;border:0;background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font:600 10.5px/1.2 "Plus Jakarta Sans",sans-serif;min-height:48px;cursor:pointer;border-radius:12px}
 .tabbar button .ic{width:22px;height:22px}
 .tabbar button[aria-current=page]{color:var(--jade2);background:color-mix(in srgb,var(--jade2) 10%,transparent)}
 .tabbar button:focus-visible{outline:2px solid var(--jade2)}
-@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:640px;border:1px solid var(--line);border-radius:20px;padding:6px}}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:720px;border:1px solid var(--line);border-radius:20px;padding:6px}}
 .daynav{position:sticky;top:50px;z-index:6;display:flex;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:6px}
 .dchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-snap-type:x mandatory}
 .dchip{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:6px 10px;font:700 12.5px/1.25 "Plus Jakarta Sans",sans-serif;text-align:center;min-width:64px;min-height:44px;cursor:pointer}
@@ -244,6 +244,16 @@ footer a{color:#bff3e6}
 .sched .dsc{font-size:14px;line-height:1.45;color:var(--ink,inherit);opacity:.85;margin:3px 0 2px;font-style:italic}
 .sched .ci{display:inline-block;background:var(--seal);color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
 .sched li.cirow{background:color-mix(in srgb,var(--seal) 7%,transparent)}
+.bud-ctl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 16px}
+.bud-ctl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.bud-ctl select,.bud-ctl input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;width:100%}
+.bud-ctl .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.bud-sum{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:0 0 16px}
+.bud-sum .card .big{font-family:"Noto Serif Display",serif;font-size:24px;font-weight:700;line-height:1.15;margin:2px 0}
+.bud-sum .card small{color:var(--mute)}
+#budRows td.num,#budRows th.num{text-align:right;white-space:nowrap}
+@media(max-width:600px){#budRows td.num{text-align:left}#budRows tr.tot td{border-top:0}}
+#budRows tr.tot td{font-weight:800;border-top:2px solid var(--ink,currentColor)}
 </style>
 </head>
 <body>
@@ -257,6 +267,7 @@ footer a{color:#bff3e6}
 <symbol id="i-museum" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5Z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18"/></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"/><path d="M5 21h14"/><path d="M15 3 9 11M19 4l-7 7"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 16h8"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/><path d="M6 6l9-3 1 3"/></symbol>
 <symbol id="i-view" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V22M8 22h8M9 13h6M10 17h4"/></symbol>
 </svg>
 
@@ -386,6 +397,25 @@ footer a{color:#bff3e6}
 
 
 
+<section class="band view" id="budget" data-tab="budget"><div class="wrap">
+ <div class="sec-head"><div class="sec-title"><span class="seal">算</span><h2>Trip budget</h2></div><p class="lead" style="margin:0">Estimate for the current plan: Tong'an Inn, Zety Hotel, Pan Pacific and Atour, with both shows. Change the options and the totals update.</p></div>
+ <div class="bud-ctl card">
+  <div class="fld">Rooms<select id="bRoom"><option value="1">1 shared room (twin)</option><option value="2">2 separate rooms</option></select></div>
+  <div class="fld">Food level per person per day<select id="bFood"><option value="e">Easy: CNY 150 to 250</option><option value="c" selected>Comfortable: CNY 250 to 350</option><option value="g">Generous: CNY 350 to 500</option></select></div>
+  <div class="fld">PHP per US$<input type="number" id="bUsd" step="0.01" value="63.71"></div>
+  <div class="fld">PHP per CNY<input type="number" id="bCny" step="0.01" value="9.57"></div>
+  <label><input type="checkbox" id="bLake" checked> West Lake show (Day 3)</label>
+  <label><input type="checkbox" id="bSong" checked> Song Dynasty Town and show (Day 4)</label>
+  <label><input type="checkbox" id="bMich"> Michelin 2-star splurge (Ru Yuan)</label>
+ </div>
+ <div class="bud-sum" id="budSum"></div>
+ <div class="scroll"><table class="stack" id="budTbl"><thead><tr><th>Item</th><th>Basis</th><th class="num">Each</th><th class="num">For 2</th></tr></thead><tbody id="budRows"></tbody></table></div>
+ <div class="cards" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px">
+  <div class="card"><h4>Not included</h4><ul><li>Travel insurance</li><li>Shopping and pasalubong</li><li>Massages and spa</li><li>Optional activities from the Places tab</li></ul></div>
+  <div class="card"><h4>How to read this</h4><ul><li>Hotel figures are current "from" prices, not quotes for Mar 21 to 29, 2027; late March is busy, so expect the high end.</li><li>Flights are already paid.</li><li>Visa applies to Gab only; Jeff enters visa-free on his Singapore passport.</li><li>Rates default to US$1 = PHP 63.71 (Dec 1, 2026) and US$1 = CNY 6.65 (late Nov 2026). Edit them above when you change money.</li></ul></div>
+ </div>
+ <p class="mu" style="margin-top:12px">Prices checked Dec 5 to 7, 2026: <a href="https://www.trip.com/hotels/tongxiang-hotel-detail-436547/wuzhen-tong-an-inn/">Tong'an Inn</a>, <a href="https://www.trip.com/hotels/hangzhou-hotel-detail-126936448/zhen-ting-jiu-dian/">Zety Hotel</a>, <a href="https://www.kayak.com/Suzhou-Hotels-Pan-Pacific-Suzhou.388402.ksp">Pan Pacific</a>, <a href="https://www.trip.com/hotels/shanghai-hotel-detail-444194/atour-hotel-nanjing-east-road-shanghai-on-the-bund/">Atour</a>, <a href="https://chinafortravelers.com/tools/rail-map/hangzhou-to-suzhou/">trains</a>, <a href="https://www.chinaservicesinfo.com/s/202505/19/WS682aca6e498eec7e1f736fc0/the-romance-of-the-song-dynasty.html">Songcheng</a>, <a href="https://www.trip.com/guide/train/shanghai-maglev-train.html">Maglev</a>, <a href="https://www.airalo.com/blog/best-esim-for-china">eSIM</a>.</p>
+</div></section>
 <section class="band view" id="prepare" data-tab="info"><div class="wrap">
  <div class="sec-head"><div class="sec-title"><span class="seal">备</span><h2>Prepare and pack</h2></div><p class="lead" style="margin:0">Cool, damp spring weather. Pack light: hand carry is only 5 kg each.</p></div>
  <h3 class="subh" style="margin-top:0">Weather in late March</h3>
@@ -494,6 +524,7 @@ footer a{color:#bff3e6}
  <button data-go="explore"><svg class="ic"><use href="#i-temple"/></svg><span>Places</span></button>
  <button data-go="food"><svg class="ic"><use href="#i-food"/></svg><span>Food</span></button>
  <button data-go="book"><svg class="ic"><use href="#i-building"/></svg><span>Book</span></button>
+ <button data-go="budget"><svg class="ic"><use href="#i-wallet"/></svg><span>Budget</span></button>
  <button data-go="info"><svg class="ic"><use href="#i-check"/></svg><span>Prep</span></button>
 </nav>
 <script>
@@ -844,11 +875,39 @@ const ro=new ResizeObserver(draw);ro.observe(s);draw();
 
 const labelStacks=()=>document.querySelectorAll("table.stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""));});
 labelStacks();
+
+const fmtR=(a,b)=>Math.round(a/100)*100===Math.round(b/100)*100?"PHP "+(Math.round(a/100)*100).toLocaleString("en-US"):"PHP "+(Math.round(a/100)*100).toLocaleString("en-US")+" to "+(Math.round(b/100)*100).toLocaleString("en-US");
+const BH=[["Tong'an Inn",1,103,150],["Zety Hotel",3,66,110],["Pan Pacific",2,61,120],["Atour",2,108,160]];
+const FOOD={e:[150,250],c:[250,350],g:[350,500]};
+const budCalc=()=>{const U=+$("bUsd").value||63.71,Y=+$("bCny").value||9.57,share=$("bRoom").value=="1"?2:1,fd=FOOD[$("bFood").value];
+ const hl=BH.reduce((t,h)=>t+h[1]*h[2],0),hh=BH.reduce((t,h)=>t+h[1]*h[3],0);
+ const rows=[
+  ["Flights (paid)","HO1566 / HO1565, US$634.80 for 2",317.4*U,317.4*U,1],
+  ["Hotels, 8 nights",(share==2?"Half of 1 twin room":"Own room")+": "+BH.map(h=>h[0]+" "+h[1]+"n").join(", "),hl*U/share,hh*U/share],
+  ["Transport","Airport Didi, city Didis (shared), 3 trains, metro, Maglev",850*Y,1226*Y],
+  ["Tickets","Wuzhen combo and rowboat, West Lake boat and Leifeng, gardens, Tiger Hill, Shanghai Tower, Yu Garden, river cruise",900*Y,1020*Y]];
+ if($("bLake").checked)rows.push(["West Lake show","Enduring Memories of Hangzhou",340*Y,430*Y]);
+ if($("bSong").checked)rows.push(["Song Dynasty Town","Park and Romance of the Song Dynasty show",300*Y,300*Y]);
+ rows.push(["Food",`CNY ${fd[0]} to ${fd[1]} a day, 9 days`,fd[0]*9*Y,fd[1]*9*Y]);
+ if($("bMich").checked)rows.push(["Michelin splurge","Ru Yuan tasting menu, about CNY 1,000 to 1,500",1000*Y,1500*Y]);
+ rows.push(["eSIM","10 days unlimited, about US$35",35*U,35*U]);
+ const lo=rows.reduce((t,r)=>t+r[2],0),hi=rows.reduce((t,r)=>t+r[3],0),visa=3948;
+ $("budRows").innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${fmtR(r[2],r[3])}</td><td class="num">${fmtR(r[2]*2,r[3]*2)}</td></tr>`).join("")+
+  `<tr><td><b>China visa</b></td><td>Single entry, Gab only</td><td class="num">PHP 3,900 (Gab)</td><td class="num">PHP 3,900</td></tr>`+
+  `<tr class="tot"><td>Total</td><td>Flights included</td><td class="num">${fmtR(lo,hi)}<br><small>Gab +PHP 3,900 visa</small></td><td class="num">${fmtR(lo*2+visa,hi*2+visa)}</td></tr>`;
+ const fl=317.4*U;
+ $("budSum").innerHTML=`<div class="card"><small>Gab, total</small><div class="big">${fmtR(lo+visa,hi+visa)}</div><small>incl. visa and flights</small></div>
+ <div class="card"><small>Jeff, total</small><div class="big">${fmtR(lo,hi)}</div><small>incl. flights</small></div>
+ <div class="card"><small>Still to spend, each</small><div class="big">${fmtR(lo-fl,hi-fl)}</div><small>flights already paid; Gab adds the visa</small></div>
+ <div class="card"><small>For the two of you</small><div class="big">${fmtR(lo*2+visa,hi*2+visa)}</div><small>everything above</small></div>`;
+ labelStacks();};
+["bRoom","bFood","bUsd","bCny","bLake","bSong","bMich"].forEach(id=>$(id).addEventListener("input",budCalc));
+budCalc();
 const _rb=renderBooks;
 $("bookRows").addEventListener("click",()=>setTimeout(labelStacks,0));
 /* app navigation */
-const tabs=["trip","days","explore","food","book","info"];
-const subs={trip:"Mar 21 to 30, 2027",days:"Day by day",explore:"In your route and optional places",food:"What and where to eat",book:"Transport, payments, tickets",info:"Pack, prepare, visa, notes"};
+const tabs=["trip","days","explore","food","book","budget","info"];
+const subs={trip:"Mar 21 to 30, 2027",days:"Day by day",explore:"In your route and optional places",food:"What and where to eat",book:"Transport, payments, tickets",budget:"What the trip costs",info:"Pack, prepare, visa, notes"};
 let curDay=1;
 const setDay=n=>{curDay=Math.min(9,Math.max(1,n));document.querySelectorAll("#schedule .dayblock").forEach(b=>b.classList.toggle("on",b.id=="day"+curDay));document.querySelectorAll(".dchip").forEach(c=>{const on=+c.dataset.n==curDay;c.setAttribute("aria-pressed",on);c.style.background=on?c.dataset.c:"";});const a=document.querySelector('.dchip[aria-pressed="true"]');if(a)a.scrollIntoView({inline:"center",block:"nearest"});};
 $("dChips").innerHTML=days.map(x=>`<button class="dchip" data-n="${x.n}" data-c="${C[x.c]}" aria-pressed="false">Day ${x.n}<small>${x.d.slice(4)}</small></button>`).join("");
