@@ -254,7 +254,10 @@ footer a{color:#bff3e6}
 #budRows td.num,#budRows th.num{text-align:right;white-space:nowrap}
 @media(max-width:600px){#budRows td.num{text-align:left}#budRows tr.tot td{border-top:0}}
 #budRows tr.tot td{font-weight:800;border-top:2px solid var(--ink,currentColor)}
-@media(min-width:601px){table.hotels{table-layout:fixed;width:100%}table.hotels td{white-space:normal;overflow-wrap:break-word}table.hotels th{white-space:nowrap}}</style>
+@media(min-width:601px){table.hotels{table-layout:fixed;width:100%}table.hotels td{white-space:normal;overflow-wrap:break-word}table.hotels th{white-space:nowrap}}.pbtns{margin-left:auto;display:flex;gap:6px}.pbtn{font:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;cursor:pointer}.pbtn:hover{background:rgba(255,255,255,.26)}
+@page{size:A4;margin:12mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pbtns{display:none}body.p-tab .view:not(.on){display:none!important}#schedule{display:block!important}#schedule .dayblock{break-inside:auto;margin-bottom:10px}tr{break-inside:avoid}.sec-head{break-after:avoid}.view{break-before:page}.view:first-of-type{break-before:auto}body.p-tab .view{break-before:auto}a{color:inherit;text-decoration:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -271,7 +274,7 @@ footer a{color:#bff3e6}
 <symbol id="i-view" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 8.5V22M8 22h8M9 13h6M10 17h4"/></symbol>
 </svg>
 
-<div class="appbar"><div class="ab-in"><span class="seal sm">游</span><div><b>China Spring Journey</b><span id="abSub">Mar 21 to 30, 2027</span></div></div></div>
+<div class="appbar"><div class="ab-in"><span class="seal sm">游</span><div><b>China Spring Journey</b><span id="abSub">Mar 21 to 30, 2027</span></div><div class="pbtns"><button type="button" class="pbtn" id="pTab" aria-label="Print this tab">Print tab</button><button type="button" class="pbtn" id="pAll" aria-label="Print the whole trip">Print all</button></div></div></div>
 <header class="band hero view" data-tab="trip">
  <div class="wrap">
   <div class="hero-top">
@@ -918,6 +921,9 @@ show(location.hash.slice(1)||"trip");
 }
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(a){a.target="_blank";a.rel="noopener"}},true);
+document.getElementById("pTab").addEventListener("click",()=>{document.body.classList.add("p-tab");window.print();});
+document.getElementById("pAll").addEventListener("click",()=>{document.body.classList.remove("p-tab");window.print();});
+window.addEventListener("afterprint",()=>document.body.classList.remove("p-tab"));
 </script>
 </body>
 </html>
