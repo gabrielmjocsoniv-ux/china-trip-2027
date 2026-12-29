@@ -254,7 +254,7 @@ footer a{color:#bff3e6}
 #budRows td.num,#budRows th.num{text-align:right;white-space:nowrap}
 @media(max-width:600px){#budRows td.num{text-align:left}#budRows tr.tot td{border-top:0}}
 #budRows tr.tot td{font-weight:800;border-top:2px solid var(--ink,currentColor)}
-</style>
+@media(min-width:601px){table.hotels{table-layout:fixed;width:100%}table.hotels td{white-space:normal;overflow-wrap:break-word}table.hotels th{white-space:nowrap}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -304,7 +304,7 @@ footer a{color:#bff3e6}
 
 <section class="band view" id="hotels" data-tab="trip"><div class="wrap">
  <div class="sec-head"><div class="sec-title"><span class="seal">宿</span><h2>Hotels</h2></div><p class="lead" style="margin:0">All four booked. Use this table for the visa form.</p></div>
- <div class="scroll"><table class="stack"><thead><tr><th>Dates</th><th>Nights</th><th>Hotel</th><th>Check-in / out</th><th>Address</th><th>Phone</th><th>Remarks</th></tr></thead><tbody id="hotelRows"></tbody></table></div>
+ <div class="scroll"><table class="stack hotels"><colgroup><col style="width:10%"><col style="width:7%"><col style="width:16%"><col style="width:10%"><col style="width:16%"><col style="width:12%"><col style="width:29%"></colgroup><thead><tr><th>Dates</th><th>Nights</th><th>Hotel</th><th>Check-in / out</th><th>Address</th><th>Phone</th><th>Remarks</th></tr></thead><tbody id="hotelRows"></tbody></table></div>
  
 </div></section>
 
@@ -652,7 +652,7 @@ const hotels=[
  ["Mar 21 to 24","3","Yishu Hotel (Hubin, West Lake, Hangzhou)","https://ph.trip.com/hotels/hangzhou-hotel-detail-125111174/yishu-hotel","No. 10 Jishanfang Lane, Shangcheng District, Hangzhou, Zhejiang","+86 571 8722 0111","Booked: Family Room with Balcony, PHP 5,370.59 for 3 nights. Free cancellation until 18:00 Mar 21. Breakfast not included (buffet CNY 29 each, 07:30 to 09:30). Opened 2024, rated 9.3 from 873 reviews; about 470 m to Ding'an Road metro (Line 1, direct to Hangzhou East); guest laundry room with dryer","In 14:00<br>Out 12:00"],
  ["Mar 24 to 25","1","Wuzhen ZELIN Viewing Pavilion Boutique Hotel","https://us.trip.com/hotels/tongxiang-hotel-detail-730496/wuzhen-zelin-viewing-pavilion-boutique-hotel/review.html","No. 263 Huanhe Road, Tongxiang, Zhejiang 314501","+86 182 5833 0777","Booked: Family Friendly Room, PHP 3,010.07 for 1 night. Free cancellation until 23:59 Mar 23. Includes afternoon tea (12:00 to 16:00), a souvenir and a Hanfu voucher (12:00 to 19:00). Outside Xizha, under 10 min walk to the entrance; rated 9.4; canal views, breakfast praised. Xizha tickets not included","In 14:00<br>Out 12:00"],
  ["Mar 25 to 27","2","Suzhou Shantang Street Huamao Gusuli Service Apartment","https://www.trip.com/hotels/suzhou-hotel-detail-118755646/suzhou-shantang-street-huamao-gusuli-service-apartment/","258 Jinmen Road, Gusu District, Suzhou, Jiangsu","+86 512 6826 5999","Booked: Lanxiu One-Bedroom Twin Suite with living room and washer-dryer, PHP 10,123.70 for 2 nights. Free cancellation until 18:00 Mar 25. Includes first-night minibar and free Zizhi Garden entry (1 a day). Breakfast not included (buffet 07:00 to 10:00). Serviced apartment near Shantang Street and the Lingering Garden; washer-dryer and fridge in the room","In 14:00<br>Out 12:00"],
- ["Mar 27 to 29","2","The PuLi Hotel and Spa","https://uk.trip.com/hotels/shanghai-hotel-detail-416228/the-puli-hotel-and-spa","No. 1 Changde Road, Jing'an District, Shanghai 200040","+86 21 3203 9999","Booked. Jing'an Temple metro under 100 m (Line 2 to Hongqiao, East Nanjing Road for the Bund, and Longyang Road for the Maglev); spa and indoor pool","In 14:00 (Trip.com says 15:00, confirm)<br>Out 12:00"]
+ ["Mar 27 to 29","2","The PuLi Hotel and Spa","https://uk.trip.com/hotels/shanghai-hotel-detail-416228/the-puli-hotel-and-spa","No. 1 Changde Road, Jing'an District, Shanghai 200040","+86 21 3203 9999","Booked. Check-in 14:00 (Trip.com says 15:00, confirm). Jing'an Temple metro under 100 m (Line 2 to Hongqiao, East Nanjing Road for the Bund, and Longyang Road for the Maglev); spa and indoor pool","In 14:00<br>Out 12:00"]
 ];
 
 const legs=[
