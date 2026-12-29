@@ -405,9 +405,9 @@ footer a{color:#bff3e6}
 
 
 <section class="band view" id="budget" data-tab="budget"><div class="wrap">
- <div class="sec-head"><div class="sec-title"><span class="seal">算</span><h2>Trip budget</h2></div><p class="lead" style="margin:0">Estimate for the current plan: Yishu Hotel, ZELIN, Huamao and The PuLi (all booked), with both shows. Hotel rates are placeholders until your booked prices are added. Change the options and the totals update.</p></div>
+ <div class="sec-head"><div class="sec-title"><span class="seal">算</span><h2>Trip budget</h2></div><p class="lead" style="margin:0">Estimate for the current plan, with both shows. Hotels use the amounts paid; the Shanghai hotel is not included. Change the options and the totals update.</p></div>
  <div class="bud-ctl card">
-  <div class="fld">Rooms<select id="bRoom"><option value="1">1 shared room (twin)</option><option value="2">2 separate rooms</option></select></div>
+  <div class="fld">Rooms<select id="bRoom"><option value="1">1 shared room (booked)</option></select></div>
   <div class="fld">Food level per person per day<select id="bFood"><option value="e">Easy: CNY 150 to 250</option><option value="c" selected>Comfortable: CNY 250 to 350</option><option value="g">Generous: CNY 350 to 500</option></select></div>
   <div class="fld">PHP per US$<input type="number" id="bUsd" step="0.01" value="63.71"></div>
   <div class="fld">PHP per CNY<input type="number" id="bCny" step="0.01" value="9.57"></div>
@@ -507,7 +507,7 @@ footer a{color:#bff3e6}
  <div class="sec-head"><div class="sec-title"><span class="seal">记</span><h2>Notes</h2></div></div>
  <div class="two">
   <div class="card"><h4>Shanghai: why 2 nights, not 3</h4><p>The flight leaves at 22:30, so Mon Mar 29 is a full extra Shanghai day. Two nights give about 2.5 days (Sat afternoon, all of Sunday, Monday until 18:00), enough for the Bund, Yu Garden, the French Concession, Lujiazui and a river cruise without rushing. A 3rd night would cost a Hangzhou or Suzhou night, where the late-March seasonal sights are.</p></div>
-  <div class="card"><h4>Check-in and check-out</h4><p>Yishu Hotel checks in from <b>14:00</b>; The PuLi from 14:00 (Trip.com lists 15:00, so confirm); ZELIN and Huamao as per your booking confirmations. All check out by <b>12:00</b>. On Day 1 you reach Yishu at about 10:45: drop bags, have lunch, and check in at 14:00. On Day 9, leave bags at The PuLi's front desk and ask for a late check-out.</p></div>
+  <div class="card"><h4>Check-in and check-out</h4><p>Yishu Hotel checks in from <b>14:00</b>; The PuLi from 14:00 (Trip.com lists 15:00, so confirm); ZELIN and Huamao from <b>14:00</b>. All check out by <b>12:00</b>. On Day 1 you reach Yishu at about 10:45: drop bags, have lunch, and check in at 14:00. On Day 9, leave bags at The PuLi's front desk and ask for a late check-out.</p></div>
   <div class="card"><h4>Why commute, not a private car</h4><p>High-speed rail beats driving on most legs, and Didi covers the gaps for far less than a chartered car. The only leg with no train is Wuzhen to Suzhou, a door-to-door Didi of about 1h15. Every train ride is under 2 hours.</p></div>
   <div class="card"><h4>Season bonus</h4><p>Hangzhou's pre-Qingming Longjing tea picking runs <a href="https://www.trip.com/guide/attraction/longjing-tea.html">late March to Qingming (Apr 4 to 5)</a>. The lake show <a href="https://citiesinsider.com/country/china/hangzhou/cultural-performances/en">reopened for its season on Mar 20 in 2026</a>, and the Master of the Nets Night Garden runs from mid-March. Expect about 10 to 18&deg;C (approximate) with some rain. Recheck show dates in early March.</p></div>
   <div class="card"><h4>Why this pace</h4><p>Four hotels, the long ride done on landing day while you wait for check-in, no departures before 09:00 after that, and a sleep-in day in Hangzhou (Day 3) before an evening at Song Dynasty Town. Wuzhen gets one night: its best parts are the night rowboat and an empty Xizha the next morning. Wangxian Valley and the Wuxi day trip were cut: together they added about 9 to 10 hours of transit. Both are still listed under Places as optional side trips.</p></div>
@@ -587,7 +587,7 @@ const days=[
  ["12:00","Didi to ZELIN Viewing Pavilion (263 Huanhe Road), drop bags","About 25 min; the hotel is outside Xizha, under 10 min walk from the entrance"],
  ["12:30","Lunch, then buy tickets at the West Zone Visitor Center","Xizha + Dongzha combo; staying outside Xizha means tickets are not included. A Xizha ticket is single entry, so go in once in the afternoon and stay through the night"],
  ["13:30","Dongzha: Mao Dun's Former Residence, shadow puppets, workshops",L("Free shuttle, about 1.5 km","https://www.trip.com/guide/attraction/wuzhen.html")+"; covered by your combo"],
- ["15:30","CHECK IN at ZELIN, rest","Check-in time per your booking (usually 14:00), check-out 12:00"],
+ ["15:30","CHECK IN at ZELIN, rest","Check-in from 14:00, check-out 12:00. Ask for your free afternoon tea (until 16:00) and Hanfu voucher (until 19:00)"],
  ["16:30","Enter Xizha: blue-print dye workshop and Bailian Pagoda","Use your Xizha entry from here through the night; "+L("Wuzhen guide","https://www.trip.com/guide/attraction/wuzhen.html")],
  ["17:45","Early dinner by the canal",""],
  ["18:45","Night rowboat on the canals",L("About CNY 180 per boat at night, max 6","https://nz.trip.com/moments/poi-wuzhen-dongzha-scenic-zone-100658")],
@@ -600,7 +600,7 @@ const days=[
  ["11:15","Didi Wuzhen to Huamao Gusuli (258 Jinmen Road, Suzhou)","No direct train on this leg. About 70 km, "+L("about 1h to 1h15","https://www.travelprofy.com/wuzhen/suzhou")+"; estimate CNY 250 to 300 per car. Leave anytime that suits you"],
  ["12:30","Drop bags at Huamao, lunch nearby","Old town, near Shantang Street"],
  ["14:00","Rest, or a first look at Shantang Street","Walking distance from the apartment"],
- ["15:00","CHECK IN at Huamao, start laundry","Washer-dryer in the room, detergent provided; check-in time per your booking"],
+ ["15:00","CHECK IN at Huamao, start laundry","Check-in from 14:00, check-out 12:00. Washer-dryer in the room, detergent provided"],
  ["15:45","Panmen: Ruiguang Pagoda, water gate, Wumen Bridge","Didi about 15 min; ticketed, book on Trip.com"],
  ["17:30","Dinner on Guanqian Street","Songhelou"],
  ["19:30","Pingjiang Road canal street at night","Didi or walk"],
@@ -659,9 +659,9 @@ const tickets=[
 ];
 
 const hotels=[
- ["Mar 21 to 24","3","Yishu Hotel (Hubin, West Lake, Hangzhou)","https://ph.trip.com/hotels/hangzhou-hotel-detail-125111174/yishu-hotel","No. 10 Jishanfang Lane, Shangcheng District, Hangzhou, Zhejiang","+86 571 8722 0111","Booked. Opened 2024, rated 9.3 from 873 reviews; about 470 m to Ding'an Road metro (Line 1, direct to Hangzhou East); guest laundry room with dryer","In 14:00<br>Out 12:00"],
- ["Mar 24 to 25","1","Wuzhen ZELIN Viewing Pavilion Boutique Hotel","https://us.trip.com/hotels/tongxiang-hotel-detail-730496/wuzhen-zelin-viewing-pavilion-boutique-hotel/review.html","No. 263 Huanhe Road, Tongxiang, Zhejiang 314501","Per confirmation","Booked. Outside Xizha, under 10 min walk to the entrance; rated 9.4; canal views, breakfast praised. Xizha tickets not included","In per booking<br>Out 12:00"],
- ["Mar 25 to 27","2","Suzhou Shantang Street Huamao Gusuli Service Apartment","https://www.trip.com/hotels/suzhou-hotel-detail-118755646/suzhou-shantang-street-huamao-gusuli-service-apartment/","258 Jinmen Road, Gusu District, Suzhou, Jiangsu","Per confirmation","Booked. Serviced apartment near Shantang Street and the Lingering Garden; washer-dryer and fridge in the room","In per booking<br>Out 12:00"],
+ ["Mar 21 to 24","3","Yishu Hotel (Hubin, West Lake, Hangzhou)","https://ph.trip.com/hotels/hangzhou-hotel-detail-125111174/yishu-hotel","No. 10 Jishanfang Lane, Shangcheng District, Hangzhou, Zhejiang","+86 571 8722 0111","Booked: Family Room with Balcony, PHP 5,370.59 for 3 nights. Free cancellation until 18:00 Mar 21. Breakfast not included (buffet CNY 29 each, 07:30 to 09:30). Opened 2024, rated 9.3 from 873 reviews; about 470 m to Ding'an Road metro (Line 1, direct to Hangzhou East); guest laundry room with dryer","In 14:00<br>Out 12:00"],
+ ["Mar 24 to 25","1","Wuzhen ZELIN Viewing Pavilion Boutique Hotel","https://us.trip.com/hotels/tongxiang-hotel-detail-730496/wuzhen-zelin-viewing-pavilion-boutique-hotel/review.html","No. 263 Huanhe Road, Tongxiang, Zhejiang 314501","+86 182 5833 0777","Booked: Family Friendly Room, PHP 3,010.07 for 1 night. Free cancellation until 23:59 Mar 23. Includes afternoon tea (12:00 to 16:00), a souvenir and a Hanfu voucher (12:00 to 19:00). Outside Xizha, under 10 min walk to the entrance; rated 9.4; canal views, breakfast praised. Xizha tickets not included","In 14:00<br>Out 12:00"],
+ ["Mar 25 to 27","2","Suzhou Shantang Street Huamao Gusuli Service Apartment","https://www.trip.com/hotels/suzhou-hotel-detail-118755646/suzhou-shantang-street-huamao-gusuli-service-apartment/","258 Jinmen Road, Gusu District, Suzhou, Jiangsu","+86 512 6826 5999","Booked: Lanxiu One-Bedroom Twin Suite with living room and washer-dryer, PHP 10,123.70 for 2 nights. Free cancellation until 18:00 Mar 25. Includes first-night minibar and free Zizhi Garden entry (1 a day). Breakfast not included (buffet 07:00 to 10:00). Serviced apartment near Shantang Street and the Lingering Garden; washer-dryer and fridge in the room","In 14:00<br>Out 12:00"],
  ["Mar 27 to 29","2","The PuLi Hotel and Spa","https://uk.trip.com/hotels/shanghai-hotel-detail-416228/the-puli-hotel-and-spa","No. 1 Changde Road, Jing'an District, Shanghai 200040","+86 21 3203 9999","Booked. Jing'an Temple metro under 100 m (Line 2 to Hongqiao, East Nanjing Road for the Bund, and Longyang Road for the Maglev); spa and indoor pool","In 14:00 (Trip.com says 15:00, confirm)<br>Out 12:00"]
 ];
 
@@ -880,13 +880,13 @@ const labelStacks=()=>document.querySelectorAll("table.stack").forEach(t=>{const
 labelStacks();
 
 const fmtR=(a,b)=>Math.round(a/100)*100===Math.round(b/100)*100?"PHP "+(Math.round(a/100)*100).toLocaleString("en-US"):"PHP "+(Math.round(a/100)*100).toLocaleString("en-US")+" to "+(Math.round(b/100)*100).toLocaleString("en-US");
-const BH=[["Yishu Hotel",3,66,110],["ZELIN",1,103,150],["Huamao",2,61,120],["The PuLi",2,108,160]];
+const BH=[["Yishu Hotel",3,5370.59],["ZELIN",1,3010.07],["Huamao",2,10123.70]];
 const FOOD={e:[150,250],c:[250,350],g:[350,500]};
 const budCalc=()=>{const U=+$("bUsd").value||63.71,Y=+$("bCny").value||9.57,share=$("bRoom").value=="1"?2:1,fd=FOOD[$("bFood").value];
- const hl=BH.reduce((t,h)=>t+h[1]*h[2],0),hh=BH.reduce((t,h)=>t+h[1]*h[3],0);
+ const hp=BH.reduce((t,h)=>t+h[2],0);
  const rows=[
   ["Flights (paid)","HO1566 / HO1565, US$634.80 for 2",317.4*U,317.4*U,1],
-  ["Hotels, 8 nights",(share==2?"Half of 1 twin room":"Own room")+": "+BH.map(h=>h[0]+" "+h[1]+"n").join(", "),hl*U/share,hh*U/share],
+  ["Hotels (paid)","1 shared room, split in 2: "+BH.map(h=>h[0]+" "+h[1]+"n PHP "+Math.round(h[2]).toLocaleString("en-US")).join(", ")+". Shanghai hotel not included",hp/2,hp/2],
   ["Transport","Airport Link, Wuzhen to Suzhou Didi, city Didis (shared), 3 trains, metro, Maglev",850*Y,1226*Y],
   ["Tickets","Wuzhen combo and rowboat, West Lake boat and Leifeng, gardens, Tiger Hill, Shanghai Tower, Yu Garden, river cruise",900*Y,1020*Y]];
  if($("bLake").checked)rows.push(["West Lake show","Enduring Memories of Hangzhou",340*Y,430*Y]);
@@ -898,10 +898,10 @@ const budCalc=()=>{const U=+$("bUsd").value||63.71,Y=+$("bCny").value||9.57,shar
  $("budRows").innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="num">${fmtR(r[2],r[3])}</td><td class="num">${fmtR(r[2]*2,r[3]*2)}</td></tr>`).join("")+
   `<tr><td><b>China visa</b></td><td>Single entry, Gab only</td><td class="num">PHP 3,900 (Gab)</td><td class="num">PHP 3,900</td></tr>`+
   `<tr class="tot"><td>Total</td><td>Flights included</td><td class="num">${fmtR(lo,hi)}<br><small>Gab +PHP 3,900 visa</small></td><td class="num">${fmtR(lo*2+visa,hi*2+visa)}</td></tr>`;
- const fl=317.4*U;
+ const fl=317.4*U+hp/2;
  $("budSum").innerHTML=`<div class="card"><small>Gab, total</small><div class="big">${fmtR(lo+visa,hi+visa)}</div><small>incl. visa and flights</small></div>
  <div class="card"><small>Jeff, total</small><div class="big">${fmtR(lo,hi)}</div><small>incl. flights</small></div>
- <div class="card"><small>Still to spend, each</small><div class="big">${fmtR(lo-fl,hi-fl)}</div><small>flights already paid; Gab adds the visa</small></div>
+ <div class="card"><small>Still to spend, each</small><div class="big">${fmtR(lo-fl,hi-fl)}</div><small>flights and hotels already paid; Gab adds the visa</small></div>
  <div class="card"><small>For the two of you</small><div class="big">${fmtR(lo*2+visa,hi*2+visa)}</div><small>everything above</small></div>`;
  labelStacks();};
 ["bRoom","bFood","bUsd","bCny","bLake","bSong","bMich"].forEach(id=>$(id).addEventListener("input",budCalc));
