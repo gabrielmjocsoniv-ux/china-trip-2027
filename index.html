@@ -239,7 +239,7 @@ footer a{color:#bff3e6}
  .stack td::before{content:attr(data-l);position:absolute;left:12px;width:7.5em;font-weight:700;color:var(--mute)}
  .stack td:empty{display:none}
 }
-@page{margin:10mm}
+
 @media print{body{font-size:10pt}.band{padding:10px 0}nav.toc{display:none}.fig{height:170px}#schedule{grid-template-columns:repeat(2,minmax(0,1fr))}.acts,.sights{grid-template-columns:repeat(4,minmax(0,1fr))}.pays{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(5,minmax(0,1fr))}.dayblock,.ticket,.card,.steps>li{break-inside:avoid}}
 .sched .dsc{font-size:14px;line-height:1.45;color:var(--ink,inherit);opacity:.85;margin:3px 0 2px;font-style:italic}
 .sched .ci{display:inline-block;background:var(--seal);color:#fff;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px}
@@ -255,9 +255,9 @@ footer a{color:#bff3e6}
 @media(max-width:600px){#budRows td.num{text-align:left}#budRows tr.tot td{border-top:0}}
 #budRows tr.tot td{font-weight:800;border-top:2px solid var(--ink,currentColor)}
 @media(min-width:601px){table.hotels{table-layout:fixed;width:100%}table.hotels td{white-space:normal;overflow-wrap:break-word}table.hotels th{white-space:nowrap}}.pbtns{margin-left:auto;display:flex;gap:6px}.pbtn{font:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;cursor:pointer}.pbtn:hover{background:rgba(255,255,255,.26)}
-@page{size:A4;margin:12mm}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pbtns{display:none}body.p-tab .view:not(.on){display:none!important}#schedule{display:block!important}#schedule .dayblock{break-inside:auto;margin-bottom:10px}tr{break-inside:avoid}.sec-head{break-after:avoid}.view{break-before:page}.view:first-of-type{break-before:auto}body.p-tab .view{break-before:auto}a{color:inherit;text-decoration:none}}
-@media(min-width:601px){table.xfer{table-layout:fixed;width:100%}table.xfer col,table.xfer th:nth-child(1){width:22%}table.xfer th:nth-child(2){width:44%}table.xfer th:nth-child(3){width:16%}table.xfer th:nth-child(4){width:18%}}.pbtn{white-space:nowrap}@media(max-width:600px){.pbtns{gap:4px}.pbtn{font-size:11px;padding:5px 9px}#abSub{display:none}}</style>
+@page{size:letter;margin:0.4in}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pbtns{display:none}body.p-tab .view:not(.on){display:none!important}#schedule{display:block!important}#schedule .dayblock{break-inside:auto;margin-bottom:10px}tr{break-inside:avoid}.sec-head{break-after:avoid}section.view+section.view{break-before:auto}body:not(.p-tab) .view.tabstart{break-before:page}body:not(.p-tab) .view.tabfirst{break-before:auto}#schedule .dayblock+.dayblock{break-before:page}a{color:inherit;text-decoration:none}}
+@media(min-width:601px){table.xfer{table-layout:fixed;width:100%}table.xfer col,table.xfer th:nth-child(1){width:22%}table.xfer th:nth-child(2){width:44%}table.xfer th:nth-child(3){width:16%}table.xfer th:nth-child(4){width:18%}}.pbtn{white-space:nowrap}@media(max-width:600px){.pbtns{gap:4px}.pbtn{font-size:11px;padding:5px 9px}#abSub{display:none}}@media print{html,body{background:#fff!important}main,.wrap,section .wrap,.band>.wrap{max-width:none!important;width:100%!important;margin:0!important;padding-left:0!important;padding-right:0!important}.band{padding:8px 0!important}.scroll{overflow:visible!important}table{width:100%!important}.pays,.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sights,.acts{grid-template-columns:repeat(3,minmax(0,1fr))!important}.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sec-head{break-before:auto}h2,h3,h4{break-after:avoid}.card{break-inside:avoid}body{font-size:10pt}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -869,7 +869,7 @@ const draw=()=>{
   else{out+=`<g>${icon(st.ic,p.x,p.y-52,st.c)}<circle cx="${p.x}" cy="${p.y}" r="13" fill="#0e4d45" stroke="${st.c}" stroke-width="5"/><text x="${p.x}" y="${p.y+34}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">${st.n}</text><text x="${p.x}" y="${p.y+52}" text-anchor="middle" fill="#bcdcd4" font-size="13" font-family="Plus Jakarta Sans,sans-serif">${st.s}</text></g>`;}});
  s.innerHTML=out;
 };
-const ro=new ResizeObserver(draw);ro.observe(s);draw();
+const ro=new ResizeObserver(draw);ro.observe(s);draw();window.addEventListener("beforeprint",draw);window.addEventListener("afterprint",draw);try{matchMedia("print").addEventListener("change",draw)}catch(e){}
 
 const labelStacks=()=>document.querySelectorAll("table.stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent);t.querySelectorAll("tbody tr").forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||""));});
 labelStacks();
@@ -926,6 +926,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 document.getElementById("pTab").addEventListener("click",()=>{document.body.classList.add("p-tab");window.print();});
 document.getElementById("pAll").addEventListener("click",()=>{document.body.classList.remove("p-tab");window.print();});
 window.addEventListener("afterprint",()=>document.body.classList.remove("p-tab"));
+(()=>{let prev=null,first=true;document.querySelectorAll(".view").forEach(v=>{if(v.dataset.tab!==prev){v.classList.add("tabstart");if(first){v.classList.add("tabfirst");first=false}}prev=v.dataset.tab})})();
 </script>
 </body>
 </html>
